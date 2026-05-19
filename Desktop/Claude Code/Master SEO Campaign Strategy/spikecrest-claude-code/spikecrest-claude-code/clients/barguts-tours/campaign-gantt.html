@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barguts Tours — 12-Month SEO Campaign Gantt | SpikeCrest SEO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0d1117;color:#e2e8f0;min-height:100vh;padding:24px 20px}
+
+/* ── Header ── */
+.header{text-align:center;margin-bottom:28px}
+.header h1{font-size:26px;font-weight:700;color:#fff;letter-spacing:-.3px}
+.header .sub{font-size:13px;color:#64748b;margin-top:4px}
+.header .tagline{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:20px;background:#1e2433;border:1px solid #2d3748;font-size:12px;color:#94a3b8}
+
+/* ── Meta strip ── */
+.meta-strip{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:24px}
+.chip{background:#1e2433;border:1px solid #2d3748;border-radius:8px;padding:8px 16px;font-size:12px;color:#94a3b8}
+.chip strong{color:#e2e8f0;display:block;font-size:13px}
+
+/* ── Legend ── */
+.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:20px}
+.leg{display:flex;align-items:center;gap:7px;font-size:12px;color:#94a3b8}
+.leg-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+
+/* ── Section label ── */
+.section-label{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.1em;margin:24px 0 10px}
+
+/* ── Gantt wrapper ── */
+.gantt-wrap{overflow-x:auto;border-radius:10px;border:1px solid #1e2433;margin-bottom:8px}
+table.gantt{width:100%;min-width:1080px;border-collapse:collapse;font-size:12px}
+
+/* ── Header rows ── */
+.gantt thead th{background:#12161f;padding:8px 6px;text-align:center;font-weight:600;color:#64748b;font-size:11px;border-bottom:2px solid #1e2433;border-right:1px solid #1a2030;white-space:nowrap}
+.gantt thead th.lbl{text-align:left;padding-left:14px;min-width:210px;background:#0d1117;font-size:11px;color:#475569;border-right:2px solid #1e2433}
+.gantt thead .mo{color:#cbd5e1;font-size:11.5px;font-weight:700}
+.gantt thead .mn{display:block;font-size:9px;color:#475569;font-weight:400;margin-top:1px}
+
+/* ── Track header ── */
+tr.th-row td{background:#12161f;padding:7px 14px;font-weight:700;color:#cbd5e1;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;border-top:2px solid #1e2433;border-bottom:1px solid #1e2433}
+
+/* ── Body cells ── */
+.gantt tbody td{padding:5px 5px;border-right:1px solid #12161f;border-bottom:1px solid #12161f;vertical-align:middle}
+.gantt tbody td.lbl{padding:5px 14px;color:#94a3b8;font-size:12px;background:#0d1117;border-right:2px solid #1e2433;white-space:nowrap}
+.gantt tbody tr:hover td{background:rgba(255,255,255,.015)}
+.gantt tbody tr:hover td.lbl{background:#0f1319}
+
+/* ── Bars ── */
+.bar{height:20px;border-radius:4px;display:block;width:100%;opacity:.82;transition:opacity .15s}
+.bar:hover{opacity:1}
+.bt  {background:#3b82f6}   /* technical */
+.bc  {background:#22c55e}   /* content */
+.bl  {background:#f59e0b}   /* links */
+.bg  {background:#2dd4bf}   /* gbp */
+.br  {background:#94a3b8}   /* reporting */
+.bpr {background:#a855f7}   /* digital pr */
+.ba  {background:#f97316}   /* asset */
+.brr {background:#0ea5e9}   /* reverse relevance */
+.bpl {background:#fbbf24}   /* pre-launch */
+
+/* content category colours */
+.bc1{background:#22c55e}   /* car hire basics */
+.bc2{background:#10b981}   /* requirements */
+.bc3{background:#06b6d4}   /* fleet comparisons */
+.bc4{background:#8b5cf6}   /* nairobi driving */
+.bc5{background:#f59e0b}   /* destinations */
+.bc6{background:#ef4444}   /* safari & road trips */
+.bc7{background:#ec4899}   /* nairobi travel */
+.bcr{background:#475569}   /* refresh */
+
+.empty{background:transparent}
+
+/* ── Content schedule table ── */
+.sched-wrap{overflow-x:auto;border-radius:10px;border:1px solid #1e2433;margin-bottom:8px}
+table.sched{width:100%;min-width:1080px;border-collapse:collapse;font-size:11.5px}
+.sched thead th{background:#12161f;padding:8px 10px;text-align:center;color:#64748b;font-size:11px;font-weight:700;border-bottom:2px solid #1e2433;border-right:1px solid #1a2030;white-space:nowrap}
+.sched thead th.lbl{text-align:left;padding-left:14px;min-width:180px;background:#0d1117;border-right:2px solid #1e2433;color:#475569}
+.sched tbody td{padding:6px 8px;border-right:1px solid #12161f;border-bottom:1px solid #12161f;text-align:center;vertical-align:middle;font-size:11px;color:#94a3b8}
+.sched tbody td.lbl{text-align:left;padding-left:14px;background:#0d1117;color:#94a3b8;border-right:2px solid #1e2433;white-space:nowrap}
+.sched tbody td.cnt{font-weight:700;color:#e2e8f0}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;color:#fff;margin:1px}
+
+/* ── KPI grid ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:8px}
+.kpi-card{background:#1a1f2e;border:1px solid #1e2433;border-radius:10px;padding:14px}
+.kpi-card h3{font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.kpi-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #1e2433;font-size:12px}
+.kpi-row:last-child{border-bottom:none}
+.kpi-row .p{color:#64748b}
+.kpi-row .v{color:#e2e8f0;font-weight:600}
+
+/* ── Money pages ── */
+.mp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-bottom:8px}
+.mp-item{background:#1a1f2e;border:1px solid #1e2433;border-radius:8px;padding:10px 14px;font-size:12px}
+.mp-item .mp-kw{color:#e2e8f0;font-weight:600;margin-bottom:2px}
+.mp-item .mp-url{color:#475569;font-size:11px;font-family:monospace}
+
+/* ── Deliverables ── */
+.del-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:7px}
+.del{display:flex;align-items:center;gap:8px;background:#1a1f2e;border:1px solid #1e2433;border-radius:7px;padding:8px 12px;font-size:12px;color:#94a3b8}
+.del-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* ── Footer ── */
+.footer{text-align:center;margin-top:28px;font-size:11px;color:#2d3748}
+
+/* ── Page count pill ── */
+.pc{background:#1e2433;border:1px solid #2d3748;border-radius:12px;padding:2px 9px;font-size:10px;font-weight:700;color:#94a3b8;margin-left:6px}
+.pc.hi{border-color:#22c55e;color:#22c55e}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HEADER ════════════════ -->
+<div class="header">
+  <h1>Barguts Tours — 12-Month SEO Campaign</h1>
+  <div class="sub">carhirenairobi.co.ke &nbsp;·&nbsp; May 2026 – April 2027 &nbsp;·&nbsp; SpikeCrest SEO</div>
+  <div class="tagline">FULL BUILD &nbsp;|&nbsp; 43 content pages &nbsp;·&nbsp; 15 money pages &nbsp;·&nbsp; 3 Digital PR campaigns &nbsp;·&nbsp; 5 linkable assets</div>
+</div>
+
+<!-- ════════════════ META STRIP ════════════════ -->
+<div class="meta-strip">
+  <div class="chip"><strong>Car Hire / Transfers</strong>Niche</div>
+  <div class="chip"><strong>Nairobi, Kenya</strong>Location</div>
+  <div class="chip"><strong>MID ($500–$1,500/mo)</strong>Budget</div>
+  <div class="chip"><strong>~0 → 25–35</strong>DR Start → Target</div>
+  <div class="chip"><strong>Medium</strong>Competition</div>
+  <div class="chip"><strong>No</strong>YMYL</div>
+  <div class="chip"><strong>15</strong>Money Pages</div>
+  <div class="chip"><strong>43</strong>Content Pages</div>
+</div>
+
+<!-- ════════════════ LEGEND ════════════════ -->
+<div class="legend">
+  <div class="leg"><div class="leg-dot" style="background:#fbbf24"></div>Pre-Launch Check</div>
+  <div class="leg"><div class="leg-dot" style="background:#3b82f6"></div>Technical & On-Page</div>
+  <div class="leg"><div class="leg-dot" style="background:#22c55e"></div>Car Hire Basics</div>
+  <div class="leg"><div class="leg-dot" style="background:#10b981"></div>Requirements & Rules</div>
+  <div class="leg"><div class="leg-dot" style="background:#06b6d4"></div>Fleet Comparisons</div>
+  <div class="leg"><div class="leg-dot" style="background:#8b5cf6"></div>Nairobi Driving</div>
+  <div class="leg"><div class="leg-dot" style="background:#f59e0b"></div>Destinations</div>
+  <div class="leg"><div class="leg-dot" style="background:#ef4444"></div>Safari & Road Trips</div>
+  <div class="leg"><div class="leg-dot" style="background:#ec4899"></div>Nairobi Travel</div>
+  <div class="leg"><div class="leg-dot" style="background:#f97316"></div>Linkable Assets</div>
+  <div class="leg"><div class="leg-dot" style="background:#a855f7"></div>Digital PR</div>
+  <div class="leg"><div class="leg-dot" style="background:#0ea5e9"></div>Reverse Relevance</div>
+  <div class="leg"><div class="leg-dot" style="background:#2dd4bf"></div>Local SEO & GBP</div>
+  <div class="leg"><div class="leg-dot" style="background:#94a3b8"></div>Monitoring & Reports</div>
+</div>
+
+<!-- ════════════════ MAIN GANTT ════════════════ -->
+<div class="section-label">Campaign Timeline — All 5 Tracks</div>
+<div class="gantt-wrap">
+<table class="gantt">
+<thead>
+  <tr>
+    <th class="lbl">Task / Deliverable</th>
+    <th class="mo">May<span class="mn">M1</span></th>
+    <th class="mo">Jun<span class="mn">M2</span></th>
+    <th class="mo">Jul<span class="mn">M3</span></th>
+    <th class="mo">Aug<span class="mn">M4</span></th>
+    <th class="mo">Sep<span class="mn">M5</span></th>
+    <th class="mo">Oct<span class="mn">M6</span></th>
+    <th class="mo">Nov<span class="mn">M7</span></th>
+    <th class="mo">Dec<span class="mn">M8</span></th>
+    <th class="mo">Jan<span class="mn">M9</span></th>
+    <th class="mo">Feb<span class="mn">M10</span></th>
+    <th class="mo">Mar<span class="mn">M11</span></th>
+    <th class="mo">Apr<span class="mn">M12</span></th>
+  </tr>
+</thead>
+<tbody>
+
+<!-- ── PRE-LAUNCH ─────────────────────────── -->
+<tr class="th-row"><td colspan="13">▶ Pre-Launch: Site Setup &amp; Remediation (Week 1, M1 — implement audit fixes; verify site is clean before any active track begins) · see pre-post-launch-checklist.html</td></tr>
+<tr>
+  <td class="lbl">Technical — HTTPS, canonical, robots.txt, XML sitemap, indexability, status codes (8 tasks)</td>
+  <td><div class="bar bpl"></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Architecture — site hierarchy, click depth, internal linking, orphan pages, breadcrumbs (5 tasks)</td>
+  <td><div class="bar bpl"></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">On-Page — keyword mapping, title tags, meta descriptions, H1s, content depth, semantic SEO (6 tasks)</td>
+  <td><div class="bar bpl"></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Performance — page speed (&lt;2.5s LCP), mobile, image optimisation, code minification (4 tasks)</td>
+  <td><div class="bar bpl"></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Schema — LocalBusiness, BreadcrumbList, FAQPage, Service structured data (1 task)</td>
+  <td><div class="bar bpl"></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Tracking — GA4 setup &amp; verify, conversion tracking (WhatsApp click, phone tap, forms) (2 tasks)</td>
+  <td><div class="bar bpl"></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Testing — Screaming Frog crawl, fix all errors, manual QA sign-off (3 tasks)</td>
+  <td><div class="bar bpl"></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+
+<!-- ── TRACK A ─────────────────────────────── -->
+<tr class="th-row"><td colspan="13">▶ Track A — Technical & On-Page SEO</td></tr>
+<tr>
+  <td class="lbl">Technical audit (Screaming Frog)</td>
+  <td><div class="bar bt"></div></td><td></td>
+  <td><div class="bar bt"></div></td><td></td><td></td>
+  <td><div class="bar bt"></div></td><td></td><td></td>
+  <td><div class="bar bt"></div></td><td></td><td></td>
+  <td><div class="bar bt"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Schema — LocalBusiness + FAQPage + Service</td>
+  <td><div class="bar bt"></div></td>
+  <td><div class="bar bt"></div></td>
+  <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">GSC + GA4 + conversion tracking setup</td>
+  <td><div class="bar bt"></div></td>
+  <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Core Web Vitals — LCP &lt; 2.5s, CLS &lt; 0.1</td>
+  <td></td>
+  <td><div class="bar bt"></div></td>
+  <td><div class="bar bt"></div></td>
+  <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Site architecture + internal linking audit</td>
+  <td><div class="bar bt"></div></td>
+  <td><div class="bar bt"></div></td>
+  <td></td><td></td><td></td>
+  <td><div class="bar bt"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bt"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bt"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Competitor analysis — DR, content gap, link gap</td>
+  <td><div class="bar bt"></div></td>
+  <td></td><td></td><td></td><td></td>
+  <td><div class="bar bt"></div></td>
+  <td></td><td></td><td></td>
+  <td><div class="bar bt"></div></td>
+  <td></td>
+  <td><div class="bar bt"></div></td>
+</tr>
+
+<!-- ── TRACK B ─────────────────────────────── -->
+<tr class="th-row"><td colspan="13">▶ Track B — Content Production (43 pages, 7 categories)</td></tr>
+<tr>
+  <td class="lbl">Car Hire Basics <span class="pc hi">7 pages</span></td>
+  <td><div class="bar bc1"></div></td>
+  <td><div class="bar bc1"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bc1"></div></td>
+  <td></td>
+  <td><div class="bar bc1"></div></td>
+  <td><div class="bar bc1"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bc1"></div></td>
+  <td></td>
+</tr>
+<tr>
+  <td class="lbl">Requirements & Rules <span class="pc">6 pages</span></td>
+  <td><div class="bar bc2"></div></td>
+  <td><div class="bar bc2"></div></td>
+  <td></td>
+  <td><div class="bar bc2"></div></td>
+  <td></td>
+  <td><div class="bar bc2"></div></td>
+  <td></td><td></td><td></td><td></td>
+  <td><div class="bar bc2"></div></td>
+  <td></td>
+</tr>
+<tr>
+  <td class="lbl">Fleet & Car Comparisons <span class="pc">7 pages</span></td>
+  <td></td>
+  <td><div class="bar bc3"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bc3"></div></td>
+  <td></td>
+  <td><div class="bar bc3"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bc3"></div></td>
+  <td><div class="bar bc3"></div></td>
+  <td></td>
+</tr>
+<tr>
+  <td class="lbl">Nairobi & Kenya Driving <span class="pc">5 pages</span></td>
+  <td></td><td></td>
+  <td><div class="bar bc4"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bc4"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bc4"></div></td>
+  <td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Destinations — Route Pages <span class="pc">8 pages</span></td>
+  <td></td>
+  <td><div class="bar bc5"></div></td>
+  <td><div class="bar bc5"></div></td>
+  <td><div class="bar bc5"></div></td>
+  <td><div class="bar bc5"></div></td>
+  <td><div class="bar bc5"></div></td>
+  <td><div class="bar bc5"></div></td>
+  <td></td>
+  <td><div class="bar bc5"></div></td>
+  <td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Safari & Road Trips <span class="pc">5 pages</span></td>
+  <td></td><td></td>
+  <td><div class="bar bc6"></div></td>
+  <td><div class="bar bc6"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bc6"></div></td>
+  <td></td>
+  <td><div class="bar bc6"></div></td>
+  <td></td>
+  <td><div class="bar bc6"></div></td>
+  <td></td>
+</tr>
+<tr>
+  <td class="lbl">Nairobi Travel <span class="pc">4 pages</span></td>
+  <td></td><td></td><td></td>
+  <td><div class="bar bc7"></div></td>
+  <td></td><td></td><td></td><td></td><td></td>
+  <td><div class="bar bc7"></div></td>
+  <td></td>
+  <td><div class="bar bc7"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Content refreshes + audit</td>
+  <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+  <td><div class="bar bcr"></div></td>
+  <td></td><td></td><td></td>
+  <td><div class="bar bcr"></div></td>
+</tr>
+
+<!-- ── TRACK C ─────────────────────────────── -->
+<tr class="th-row"><td colspan="13">▶ Track C — Link Building (10 Tactics)</td></tr>
+<tr>
+  <td class="lbl">Backlink audit (full + monthly)</td>
+  <td><div class="bar bl"></div></td>
+  <td></td><td></td><td></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td></td>
+  <td><div class="bar bl"></div></td>
+  <td></td>
+  <td><div class="bar bl"></div></td>
+  <td></td>
+  <td><div class="bar bl"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Citations — generic + niche + geo</td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Resource page outreach</td>
+  <td></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Niche edits — travel / expat / Kenya blogs</td>
+  <td></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Guest posts (travel + expat, DR 20+)</td>
+  <td></td><td></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Broken link building</td>
+  <td></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Reverse relevance — bridge page outreach</td>
+  <td></td><td></td><td></td>
+  <td><div class="bar brr" title="Bridge 1 live: Top 10 Road Trips — outreach to travel blogs, tourism boards"></div></td>
+  <td><div class="bar brr" title="Bridge 2 live: Best Places Nairobi — outreach to expat sites, hotels"></div></td>
+  <td><div class="bar brr" title="Bridge 3 live: Nairobi Driving + Nairobi Travel — outreach to embassies, hotel concierge pages"></div></td>
+  <td><div class="bar brr" title="All 3 bridge clusters active — ongoing outreach to each linker pool"></div></td>
+  <td><div class="bar brr"></div></td>
+  <td><div class="bar brr"></div></td>
+  <td><div class="bar brr"></div></td>
+  <td><div class="bar brr"></div></td>
+  <td><div class="bar brr" title="Reverse relevance audit — review all bridge pages, reinforce weakest with additional outreach"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Forum links — Reddit r/Kenya, TripAdvisor Africa</td>
+  <td></td><td></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Podcast outreach + appearances</td>
+  <td></td><td></td><td></td><td></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Tier 2 + Tier 3 link support</td>
+  <td></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Social profiles + signal distribution</td>
+  <td></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+  <td><div class="bar bl"></div></td>
+</tr>
+
+<!-- ── DIGITAL PR ──────────────────────────── -->
+<tr class="th-row"><td colspan="13">▶ Digital PR Campaigns</td></tr>
+<tr>
+  <td class="lbl">Campaign 1 — Car Hire Costs in Nairobi 2026</td>
+  <td></td><td></td>
+  <td><div class="bar bpr"></div></td>
+  <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Campaign 2 — Kenya Holiday Travel Surge (newsjack)</td>
+  <td></td><td></td><td></td><td></td><td></td><td></td>
+  <td><div class="bar bpr"></div></td>
+  <td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Campaign 3 — Nairobi Car Hire Market Report 2027</td>
+  <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+  <td><div class="bar bpr"></div></td>
+  <td></td><td></td>
+</tr>
+
+<!-- ── LINKABLE ASSETS ─────────────────────── -->
+<tr class="th-row"><td colspan="13">▶ Linkable Assets (5 planned)</td></tr>
+<tr>
+  <td class="lbl">Asset 1 — Car hire pricing guide (data page)</td>
+  <td><div class="bar ba"></div></td>
+  <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Asset 2 — Top 10 road trips from Nairobi</td>
+  <td></td><td></td><td></td>
+  <td><div class="bar ba"></div></td>
+  <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Asset 3 — Fuel prices Kenya (monthly data, updated live)</td>
+  <td></td><td></td><td></td><td></td><td></td>
+  <td><div class="bar ba"></div></td>
+  <td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Asset 4 — Nairobi distance calculator (interactive tool)</td>
+  <td></td><td></td><td></td><td></td><td></td><td></td>
+  <td><div class="bar ba"></div></td>
+  <td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Asset 5 — Kenya national park entry fees 2027</td>
+  <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+  <td><div class="bar ba"></div></td>
+  <td></td><td></td><td></td>
+</tr>
+
+<!-- ── TRACK D ─────────────────────────────── -->
+<tr class="th-row"><td colspan="13">▶ Track D — Local SEO & GBP (9 SOPs)</td></tr>
+<tr>
+  <td class="lbl">GBP setup + full optimization (D1 + D4)</td>
+  <td><div class="bar bg"></div></td>
+  <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Competitor GBP category audit (D2)</td>
+  <td><div class="bar bg"></div></td>
+  <td></td>
+  <td><div class="bar bg"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bg"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bg"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bg"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Citation build audit + fix + build (D3)</td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">GBP posting 3–5×/week — ongoing (D5)</td>
+  <td></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Review generation setup + automation (D6)</td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+  <td><div class="bar bg"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Quarterly GBP refresh + performance review (D9)</td>
+  <td></td><td></td>
+  <td><div class="bar bg"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bg"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bg"></div></td>
+  <td></td><td></td>
+  <td><div class="bar bg"></div></td>
+</tr>
+
+<!-- ── TRACK E ─────────────────────────────── -->
+<tr class="th-row"><td colspan="13">▶ Track E — Monitoring & Reporting</td></tr>
+<tr>
+  <td class="lbl">Baseline KPI tracking setup (E1)</td>
+  <td><div class="bar br"></div></td>
+  <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td class="lbl">Monthly SEO report — by 5th (E2)</td>
+  <td></td>
+  <td><div class="bar br"></div></td>
+  <td><div class="bar br"></div></td>
+  <td><div class="bar br"></div></td>
+  <td><div class="bar br"></div></td>
+  <td><div class="bar br"></div></td>
+  <td><div class="bar br"></div></td>
+  <td><div class="bar br"></div></td>
+  <td><div class="bar br"></div></td>
+  <td><div class="bar br"></div></td>
+  <td><div class="bar br"></div></td>
+  <td><div class="bar br"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Quarterly SEO audit — full audit report (E3)</td>
+  <td></td><td></td>
+  <td><div class="bar br"></div></td>
+  <td></td><td></td>
+  <td><div class="bar br"></div></td>
+  <td></td><td></td>
+  <td><div class="bar br"></div></td>
+  <td></td><td></td>
+  <td><div class="bar br"></div></td>
+</tr>
+<tr>
+  <td class="lbl">Annual link audit + Year 2 strategy (E4)</td>
+  <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+  <td><div class="bar br"></div></td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<!-- ════════════════ CONTENT SCHEDULE ════════════════ -->
+<div class="section-label">Content Production Schedule — 43 Pages Over 12 Months</div>
+<div class="sched-wrap">
+<table class="sched">
+<thead>
+  <tr>
+    <th class="lbl">Category</th>
+    <th>M1<br>May</th><th>M2<br>Jun</th><th>M3<br>Jul</th><th>M4<br>Aug</th>
+    <th>M5<br>Sep</th><th>M6<br>Oct</th><th>M7<br>Nov</th><th>M8<br>Dec</th>
+    <th>M9<br>Jan</th><th>M10<br>Feb</th><th>M11<br>Mar</th><th>M12<br>Apr</th>
+    <th>Total</th>
+  </tr>
+</thead>
+<tbody>
+<tr>
+  <td class="lbl">Car Hire Basics</td>
+  <td><span class="badge" style="background:#22c55e">Pricing</span><br><span class="badge" style="background:#22c55e">How it Works</span></td>
+  <td><span class="badge" style="background:#22c55e">vs Taxi</span></td>
+  <td></td>
+  <td></td>
+  <td><span class="badge" style="background:#22c55e">Cheap Hire</span><br><span class="badge" style="background:#22c55e">Car Hire vs Taxi</span></td>
+  <td></td>
+  <td><span class="badge" style="background:#22c55e">Short vs Long</span></td>
+  <td><span class="badge" style="background:#22c55e">No Deposit</span><br><span class="badge" style="background:#22c55e">Unlimited Mi.</span></td>
+  <td></td>
+  <td></td>
+  <td><span class="badge" style="background:#22c55e">Best Companies</span></td>
+  <td></td>
+  <td class="cnt">7</td>
+</tr>
+<tr>
+  <td class="lbl">Requirements & Rules</td>
+  <td><span class="badge" style="background:#10b981">Requirements</span></td>
+  <td><span class="badge" style="background:#10b981">Foreign Licence</span></td>
+  <td></td>
+  <td><span class="badge" style="background:#10b981">Insurance</span></td>
+  <td></td>
+  <td><span class="badge" style="background:#10b981">Inspection Check</span></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td><span class="badge" style="background:#10b981">Cross-Border</span></td>
+  <td></td>
+  <td class="cnt">6</td>
+</tr>
+<tr>
+  <td class="lbl">Fleet & Car Comparisons</td>
+  <td></td>
+  <td><span class="badge" style="background:#06b6d4">Self-Drive vs Driver</span><br><span class="badge" style="background:#06b6d4">Best Safari Car</span></td>
+  <td></td>
+  <td></td>
+  <td><span class="badge" style="background:#06b6d4">Manual vs Auto</span></td>
+  <td></td>
+  <td><span class="badge" style="background:#06b6d4">Best Road Trip Cars</span><br><span class="badge" style="background:#06b6d4">Fuel Efficient</span></td>
+  <td></td>
+  <td></td>
+  <td><span class="badge" style="background:#06b6d4">Most Reliable</span><br><span class="badge" style="background:#06b6d4">Safest Cars</span></td>
+  <td></td>
+  <td></td>
+  <td class="cnt">7</td>
+</tr>
+<tr>
+  <td class="lbl">Nairobi & Kenya Driving</td>
+  <td></td>
+  <td></td>
+  <td><span class="badge" style="background:#8b5cf6">Nairobi Traffic</span><br><span class="badge" style="background:#8b5cf6">Safe Self-Drive?</span></td>
+  <td></td>
+  <td></td>
+  <td><span class="badge" style="background:#8b5cf6">Kenya Road Rules</span><br><span class="badge" style="background:#8b5cf6">Fuel Prices</span></td>
+  <td></td>
+  <td></td>
+  <td><span class="badge" style="background:#8b5cf6">Get Around Nairobi</span></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td class="cnt">5</td>
+</tr>
+<tr>
+  <td class="lbl">Destinations (Route Pages)</td>
+  <td></td>
+  <td><span class="badge" style="background:#f59e0b">→ Maasai Mara</span></td>
+  <td><span class="badge" style="background:#f59e0b">→ Mombasa</span></td>
+  <td><span class="badge" style="background:#f59e0b">→ Nakuru</span></td>
+  <td><span class="badge" style="background:#f59e0b">→ Kisumu</span></td>
+  <td><span class="badge" style="background:#f59e0b">→ Eldoret</span></td>
+  <td><span class="badge" style="background:#f59e0b">→ Kisii</span></td>
+  <td></td>
+  <td><span class="badge" style="background:#f59e0b">→ Nanyuki</span><br><span class="badge" style="background:#f59e0b">→ Meru</span></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td class="cnt">8</td>
+</tr>
+<tr>
+  <td class="lbl">Safari & Road Trips</td>
+  <td></td>
+  <td></td>
+  <td><span class="badge" style="background:#ef4444">Self-Drive Safari</span></td>
+  <td><span class="badge" style="background:#ef4444">Top 10 Road Trips</span></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td><span class="badge" style="background:#ef4444">Weekend Getaways</span></td>
+  <td></td>
+  <td><span class="badge" style="background:#ef4444">NNP Drive Guide</span><br><span class="badge" style="background:#ef4444">Ngong Hills</span></td>
+  <td></td>
+  <td class="cnt">5</td>
+</tr>
+<tr>
+  <td class="lbl">Nairobi Travel</td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td><span class="badge" style="background:#ec4899">Best Places Nairobi</span></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td><span class="badge" style="background:#ec4899">3-Day Itinerary</span><br><span class="badge" style="background:#ec4899">Best Time Kenya</span></td>
+  <td></td>
+  <td><span class="badge" style="background:#ec4899">Is Nairobi Safe?</span></td>
+  <td class="cnt">4</td>
+</tr>
+<tr style="border-top:2px solid #2d3748">
+  <td class="lbl" style="font-weight:700;color:#e2e8f0">Pages per month</td>
+  <td class="cnt">3</td><td class="cnt">4</td><td class="cnt">4</td><td class="cnt">4</td>
+  <td class="cnt">4</td><td class="cnt">4</td><td class="cnt">4</td><td class="cnt">2</td>
+  <td class="cnt">4</td><td class="cnt">4</td><td class="cnt">4</td><td class="cnt">1+audit</td>
+  <td class="cnt" style="color:#22c55e">43</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ════════════════ KPI TARGETS ════════════════ -->
+<div class="section-label">12-Month KPI Targets</div>
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <h3>Domain Rating (Ahrefs)</h3>
+    <div class="kpi-row"><span class="p">Start (May '26)</span><span class="v">~0</span></div>
+    <div class="kpi-row"><span class="p">Month 3 (Jul)</span><span class="v">5–8</span></div>
+    <div class="kpi-row"><span class="p">Month 6 (Oct)</span><span class="v">10–15</span></div>
+    <div class="kpi-row"><span class="p">Month 9 (Jan)</span><span class="v">18–25</span></div>
+    <div class="kpi-row"><span class="p">Month 12 (Apr)</span><span class="v">25–35</span></div>
+  </div>
+  <div class="kpi-card">
+    <h3>Referring Domains</h3>
+    <div class="kpi-row"><span class="p">Start</span><span class="v">~2–5</span></div>
+    <div class="kpi-row"><span class="p">Month 3</span><span class="v">30–50</span></div>
+    <div class="kpi-row"><span class="p">Month 6</span><span class="v">90–130</span></div>
+    <div class="kpi-row"><span class="p">Month 9</span><span class="v">170–250</span></div>
+    <div class="kpi-row"><span class="p">Month 12</span><span class="v">290–420</span></div>
+  </div>
+  <div class="kpi-card">
+    <h3>Organic Sessions / Month</h3>
+    <div class="kpi-row"><span class="p">Start</span><span class="v">~50–100</span></div>
+    <div class="kpi-row"><span class="p">Month 3</span><span class="v">300–600</span></div>
+    <div class="kpi-row"><span class="p">Month 6</span><span class="v">1,200–2,000</span></div>
+    <div class="kpi-row"><span class="p">Month 9</span><span class="v">3,000–5,000</span></div>
+    <div class="kpi-row"><span class="p">Month 12</span><span class="v">6,000–9,000</span></div>
+  </div>
+  <div class="kpi-card">
+    <h3>Keywords in Top 10</h3>
+    <div class="kpi-row"><span class="p">Start</span><span class="v">0–3</span></div>
+    <div class="kpi-row"><span class="p">Month 3</span><span class="v">8–15</span></div>
+    <div class="kpi-row"><span class="p">Month 6</span><span class="v">30–50</span></div>
+    <div class="kpi-row"><span class="p">Month 9</span><span class="v">60–90</span></div>
+    <div class="kpi-row"><span class="p">Month 12</span><span class="v">100–140</span></div>
+  </div>
+  <div class="kpi-card">
+    <h3>GBP Calls / Month</h3>
+    <div class="kpi-row"><span class="p">Start</span><span class="v">~5</span></div>
+    <div class="kpi-row"><span class="p">Month 3</span><span class="v">10–20</span></div>
+    <div class="kpi-row"><span class="p">Month 6</span><span class="v">30–50</span></div>
+    <div class="kpi-row"><span class="p">Month 9</span><span class="v">60–100</span></div>
+    <div class="kpi-row"><span class="p">Month 12</span><span class="v">100–150</span></div>
+  </div>
+  <div class="kpi-card">
+    <h3>Google Reviews (Cumulative)</h3>
+    <div class="kpi-row"><span class="p">Start</span><span class="v">Baseline</span></div>
+    <div class="kpi-row"><span class="p">Month 3</span><span class="v">6–12</span></div>
+    <div class="kpi-row"><span class="p">Month 6</span><span class="v">20–35</span></div>
+    <div class="kpi-row"><span class="p">Month 9</span><span class="v">50–75</span></div>
+    <div class="kpi-row"><span class="p">Month 12</span><span class="v">100+</span></div>
+  </div>
+</div>
+
+<!-- ════════════════ MONEY PAGES ════════════════ -->
+<div class="section-label">15 Money Pages — All Supported by Content Cluster</div>
+<div class="mp-grid">
+  <div class="mp-item"><div class="mp-kw">Car Hire Nairobi</div><div class="mp-url">carhirenairobi.co.ke/</div></div>
+  <div class="mp-item"><div class="mp-kw">Airport Transfer Nairobi</div><div class="mp-url">/services/airport-transfer/</div></div>
+  <div class="mp-item"><div class="mp-kw">Self Drive Nairobi</div><div class="mp-url">/services/self-drive/</div></div>
+  <div class="mp-item"><div class="mp-kw">Car Hire With Driver Nairobi</div><div class="mp-url">/services/with-driver/</div></div>
+  <div class="mp-item"><div class="mp-kw">Safari Car Hire Nairobi</div><div class="mp-url">/services/safari/</div></div>
+  <div class="mp-item"><div class="mp-kw">Corporate Car Hire Nairobi</div><div class="mp-url">/services/corporate/</div></div>
+  <div class="mp-item"><div class="mp-kw">Wedding Car Hire Nairobi</div><div class="mp-url">/services/wedding/</div></div>
+  <div class="mp-item"><div class="mp-kw">SUV Hire Nairobi</div><div class="mp-url">/fleet/suv/</div></div>
+  <div class="mp-item"><div class="mp-kw">Luxury Car Hire Nairobi</div><div class="mp-url">/fleet/luxury/</div></div>
+  <div class="mp-item"><div class="mp-kw">7 Seater Car Hire Nairobi</div><div class="mp-url">/fleet/7-seater/</div></div>
+  <div class="mp-item"><div class="mp-kw">4x4 Car Hire Nairobi</div><div class="mp-url">/fleet/4x4/</div></div>
+  <div class="mp-item"><div class="mp-kw">Toyota Harrier Car Hire Nairobi</div><div class="mp-url">/fleet/harrier/</div></div>
+  <div class="mp-item"><div class="mp-kw">Toyota Prado Car Hire Nairobi</div><div class="mp-url">/fleet/prado/</div></div>
+  <div class="mp-item"><div class="mp-kw">Pickup Truck Hire Nairobi</div><div class="mp-url">/fleet/pickup-truck/</div></div>
+  <div class="mp-item"><div class="mp-kw">Minivan & Bus Hire Nairobi</div><div class="mp-url">/fleet/minivan-bus/</div></div>
+</div>
+
+<!-- ════════════════ DELIVERABLES ════════════════ -->
+<div class="section-label">Campaign Files Generated</div>
+<div class="del-grid">
+  <div class="del"><div class="del-dot" style="background:#22c55e"></div>outputs/campaign-summary.md</div>
+  <div class="del"><div class="del-dot" style="background:#3b82f6"></div>outputs/technical-checklist.md</div>
+  <div class="del"><div class="del-dot" style="background:#22c55e"></div>outputs/content/content-calendar-12mo.md</div>
+  <div class="del"><div class="del-dot" style="background:#f59e0b"></div>outputs/links/link-building-plan.md</div>
+  <div class="del"><div class="del-dot" style="background:#2dd4bf"></div>outputs/gbp/gbp-strategy.md</div>
+  <div class="del"><div class="del-dot" style="background:#94a3b8"></div>outputs/reports/monthly-report-template.md</div>
+  <div class="del"><div class="del-dot" style="background:#06b6d4"></div>outputs/carhirenairobi_keyword_map.xlsx</div>
+  <div class="del"><div class="del-dot" style="background:#a855f7"></div>campaign-gantt.html (this file)</div>
+</div>
+
+<div class="footer">SpikeCrest SEO &nbsp;·&nbsp; Barguts Tours — carhirenairobi.co.ke &nbsp;·&nbsp; May 2026 – April 2027 &nbsp;·&nbsp; Generated May 2026</div>
+
+</body>
+</html>

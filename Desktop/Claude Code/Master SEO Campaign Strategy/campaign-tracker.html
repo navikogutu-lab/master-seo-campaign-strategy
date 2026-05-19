@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpikeCrest — Campaign Tracker</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0d1117;color:#e2e8f0;min-height:100vh;padding:20px}
+h1{font-size:21px;font-weight:700;color:#fff}
+.sub{font-size:12px;color:#64748b;margin-top:2px}
+.client-tabs{display:flex;gap:8px;margin:18px 0 0}
+.tab{padding:8px 18px;border-radius:8px 8px 0 0;font-size:13px;font-weight:600;cursor:pointer;border:1px solid #1e2433;border-bottom:none;background:#12161f;color:#64748b;transition:all .15s}
+.tab.active{background:#1e2433;color:#e2e8f0;border-color:#2d3748}
+.panel{display:none;border:1px solid #1e2433;border-radius:0 10px 10px 10px;padding:18px;background:#0d1117}
+.panel.active{display:block}
+.client-hdr{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.cname{font-size:17px;font-weight:700;color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:#1e2433;border:1px solid #2d3748;border-radius:5px;padding:3px 9px;font-size:11px;color:#94a3b8}
+.chip span{color:#e2e8f0;font-weight:600}
+.cprog{background:#12161f;border:1px solid #1e2433;border-radius:8px;padding:12px 16px;margin-bottom:14px}
+.prog-top{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-bottom:7px}
+.prog-top strong{color:#e2e8f0}
+.pbar{background:#1e2433;border-radius:4px;height:7px;overflow:hidden}
+.pfill{height:100%;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);transition:width .4s}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sc{background:#12161f;border:1px solid #1e2433;border-radius:7px;padding:9px 14px;flex:1;min-width:80px}
+.sc .n{font-size:20px;font-weight:700;color:#fff}
+.sc .l{font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-top:1px}
+.leg{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.li{display:flex;align-items:center;gap:5px;font-size:11px;color:#64748b}
+.ld{width:7px;height:7px;border-radius:50%}
+.mblock{border:1px solid #1e2433;border-radius:9px;margin-bottom:8px;overflow:hidden}
+.mhdr{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:#12161f;cursor:pointer;user-select:none}
+.mhdr:hover{background:#161c28}
+.mleft{display:flex;align-items:center;gap:10px}
+.mbadge{font-size:10px;font-weight:700;background:#1e2433;border:1px solid #2d3748;border-radius:4px;padding:2px 7px;color:#94a3b8;white-space:nowrap}
+.mtitle{font-size:13px;font-weight:600;color:#e2e8f0}
+.mtheme{font-size:11px;color:#64748b;margin-top:1px}
+.mright{display:flex;align-items:center;gap:10px}
+.mstat{font-size:11px;color:#64748b}
+.mstat strong{color:#94a3b8}
+.mbar{width:70px;height:4px;background:#1e2433;border-radius:2px;overflow:hidden}
+.mbfill{height:100%;border-radius:2px;background:#3b82f6;transition:width .3s}
+.chev{font-size:11px;color:#475569;transition:transform .2s}
+.chev.open{transform:rotate(180deg)}
+.mbody{display:none;padding:10px 14px;background:#0d1117;border-top:1px solid #1e2433}
+.mbody.open{display:block}
+table.t{width:100%;border-collapse:collapse}
+table.t th{font-size:10px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.07em;padding:5px 7px;border-bottom:1px solid #1a2030;text-align:left}
+table.t th:last-child{text-align:center;width:130px}
+table.t td{padding:7px 7px;border-bottom:1px solid #0f1319;font-size:12px;vertical-align:middle}
+table.t tr:last-child td{border-bottom:none}
+table.t tr:hover td{background:rgba(255,255,255,.01)}
+.tk{display:inline-block;font-size:10px;font-weight:600;padding:2px 6px;border-radius:3px;white-space:nowrap}
+.ta{background:#1e3a5f;color:#60a5fa}
+.tb{background:#1e3a2a;color:#4ade80}
+.tc{background:#3a2a1e;color:#fb923c}
+.td{background:#2a1e3a;color:#c084fc}
+.te{background:#2a2a1e;color:#facc15}
+.tr2{background:#1e3a3a;color:#22d3ee}
+.tn{color:#cbd5e1;font-size:12px}
+.td2{color:#475569;font-size:11px;margin-top:1px}
+.sbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;border:none;white-space:nowrap;transition:all .15s;outline:none}
+.s-done{background:#14532d;color:#4ade80;border:1px solid #166534}
+.s-doing{background:#1e3a5f;color:#60a5fa;border:1px solid #1d4ed8}
+.s-todo{background:#1e2433;color:#64748b;border:1px solid #2d3748}
+.s-blocked{background:#3b0f0f;color:#f87171;border:1px solid #7f1d1d}
+.sbtn:hover{filter:brightness(1.15)}
+.dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.s-done .dot{background:#4ade80}
+.s-doing .dot{background:#60a5fa}
+.s-todo .dot{background:#475569}
+.s-blocked .dot{background:#f87171}
+.task-meta{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
+.wk{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;background:#1a2540;color:#93c5fd;border:1px solid #2d4a7a;white-space:nowrap}
+.hr{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;background:#1a2a1a;color:#86efac;border:1px solid #166534;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+  <div><h1>SpikeCrest SEO — Campaign Tracker</h1><div class="sub">All 5 tracks · Month-by-month · Exact strategy</div></div>
+  <div style="font-size:11px;color:#475569;padding-top:4px">Updated: <span id="ts">—</span></div>
+</div>
+
+<div class="client-tabs">
+  <div class="tab active" onclick="sw('bt')">Barguts Tours</div>
+  <div class="tab" onclick="sw('gpc')">Guardian Pest Control</div>
+</div>
+
+<div id="panel-bt" class="panel active">
+  <div class="client-hdr">
+    <div class="cname">Barguts Tours</div>
+    <div class="chips">
+      <div class="chip">Niche <span>Car Hire / Nairobi</span></div>
+      <div class="chip">Site <span>carhirenairobi.co.ke</span></div>
+      <div class="chip">Campaign <span>May 2026 – Apr 2027</span></div>
+      <div class="chip">DR Target <span>25–35 by M12</span></div>
+      <div class="chip">RD Target <span>150–200 by M12</span></div>
+    </div>
+  </div>
+  <div class="cprog">
+    <div class="prog-top"><span>Overall Campaign Progress</span><strong id="bt-pct">—</strong></div>
+    <div class="pbar"><div class="pfill" id="bt-fill" style="width:0%"></div></div>
+  </div>
+  <div class="stats">
+    <div class="sc"><div class="n" id="bt-dn">—</div><div class="l">Complete</div></div>
+    <div class="sc"><div class="n" id="bt-do">—</div><div class="l">In Progress</div></div>
+    <div class="sc"><div class="n" id="bt-td">—</div><div class="l">Not Started</div></div>
+    <div class="sc"><div class="n" id="bt-bl">—</div><div class="l">Blocked</div></div>
+  </div>
+  <div class="leg">
+    <div class="li"><div class="ld" style="background:#4ade80"></div>Complete</div>
+    <div class="li"><div class="ld" style="background:#60a5fa"></div>In Progress</div>
+    <div class="li"><div class="ld" style="background:#475569"></div>Not Started</div>
+    <div class="li"><div class="ld" style="background:#f87171"></div>Blocked</div>
+    <div class="li" style="margin-left:10px"><div class="ld" style="background:#60a5fa"></div><span style="color:#94a3b8">A=Tech&nbsp; B=Content&nbsp; C=Links&nbsp; D=GBP/Reviews&nbsp; E=Reports</span></div>
+  </div>
+  <div id="months-bt"></div>
+</div>
+
+<div id="panel-gpc" class="panel">
+  <div class="client-hdr">
+    <div class="cname">Guardian Pest Control</div>
+    <div class="chips">
+      <div class="chip">Niche <span>Pest Control / Kent WA</span></div>
+      <div class="chip">Site <span>pestcontrolkentwa.com</span></div>
+      <div class="chip">Campaign <span>May 2026 – Apr 2027</span></div>
+      <div class="chip">Competition <span>High (Orkin/Terminix)</span></div>
+      <div class="chip">Focus <span>Map Pack Domination</span></div>
+    </div>
+  </div>
+  <div class="cprog">
+    <div class="prog-top"><span>Overall Campaign Progress</span><strong id="gpc-pct">—</strong></div>
+    <div class="pbar"><div class="pfill" id="gpc-fill" style="width:0%"></div></div>
+  </div>
+  <div class="stats">
+    <div class="sc"><div class="n" id="gpc-dn">—</div><div class="l">Complete</div></div>
+    <div class="sc"><div class="n" id="gpc-do">—</div><div class="l">In Progress</div></div>
+    <div class="sc"><div class="n" id="gpc-td">—</div><div class="l">Not Started</div></div>
+    <div class="sc"><div class="n" id="gpc-bl">—</div><div class="l">Blocked</div></div>
+  </div>
+  <div class="leg">
+    <div class="li"><div class="ld" style="background:#4ade80"></div>Complete</div>
+    <div class="li"><div class="ld" style="background:#60a5fa"></div>In Progress</div>
+    <div class="li"><div class="ld" style="background:#475569"></div>Not Started</div>
+    <div class="li"><div class="ld" style="background:#f87171"></div>Blocked</div>
+  </div>
+  <div id="months-gpc"></div>
+</div>
+
+<script>
+const SL=['todo','doing','done','blocked'];
+const SLB={done:'Complete',doing:'In Progress',todo:'Not Started',blocked:'Blocked'};
+const SC={done:'s-done',doing:'s-doing',todo:'s-todo',blocked:'s-blocked'};
+const TK={a:'A',b:'B',c:'C',d:'D',e:'E'};
+const TC={a:'ta',b:'tb',c:'tc',d:'td',e:'te'};
+
+// ─── BARGUTS TOURS DATA ───────────────────────────────────────────────
+const BT=[
+{num:1,name:'May 2026',theme:'Foundation — Site Setup, Strategy & First Content',tasks:[
+  ['bt-1-1','a','Campaign plans created','Gantt, summary, tech checklist, GBP strategy, link plan, content calendar, keyword map','done','W1','8h'],
+  ['bt-1-2','a','Pre-launch technical audit complete','HTTPS, canonical, robots.txt, sitemap, noindex check, status codes, URL structure','todo','W1','4h'],
+  ['bt-1-3','a','Site architecture confirmed','Home → Services → Pages ≤3 clicks; no orphan pages; breadcrumbs live','todo','W1','2h'],
+  ['bt-1-4','a','Performance baseline','LCP <2.5s mobile (PageSpeed Insights); images WebP/compressed; CSS/JS minified','todo','W1','3h'],
+  ['bt-1-5','a','Schema installed','LocalBusiness (homepage), BreadcrumbList (all pages), FAQPage (blog), Service (each service page)','todo','W1-2','3h'],
+  ['bt-1-6','a','Tracking live','GA4 verified + GSC both versions + conversion events: WhatsApp click, phone tap, form submit','todo','W1','2h'],
+  ['bt-1-7','a','Competitor analysis','Budget, Sixt, Avis + 2 local Map Pack: DR, top pages, top links, GBP categories audited','todo','W1-2','4h'],
+  ['bt-1-8','a','Keyword tracking baseline','GSC + Ahrefs baseline for all money page target keywords recorded','todo','W2','2h'],
+  ['bt-1-9','b','WRITE: How much does car hire cost in Nairobi? (2026 price guide)','/car-hire-nairobi-cost/ — PRIMARY linkable asset. Rate table by vehicle type. Internal links → all /fleet/ pages','done','W1-2','4h'],
+  ['bt-1-10','b','WRITE: Requirements to rent a car in Nairobi: Documents, age & licence','/rent-a-car-nairobi-requirements/ — FAQPage schema. IDP, age min, deposit, credit card answers','done','W1-2','4h'],
+  ['bt-1-11','b','WRITE: How car hire works in Kenya: Step-by-step guide','/how-car-hire-works-kenya/ — Top-of-funnel. Step 1–5 flow. Absorbs 13 supplementary FAQs','done','W2-3','4h'],
+  ['bt-1-12','b','WRITE: /review-us/ landing page','/review-us/ — Review funnel page. Goes live Week 1. Links to bit.ly/BargutsTours','done','W1','2h'],
+  ['bt-1-13','b','PUBLISH all Month 1 articles to CMS','Upload HTML to WordPress. Add FAQPage schema. Set canonical. Internal links verified.','todo','W3-4','3h'],
+  ['bt-1-14','c','Backlink audit','Ahrefs full site audit — document all existing links, identify toxic links, record baseline DR','todo','W1','3h'],
+  ['bt-1-15','c','Generic citations (Week 1–2)','Bing Places, Apple Maps Connect, Foursquare, Yelp — 5 listings. NAP must be exact match.','todo','W1-2','2h'],
+  ['bt-1-16','c','Niche citations (Week 3–4)','TripAdvisor, SafariBookings.com, Kenya Tourism Board directory — 3 listings','todo','W3-4','2h'],
+  ['bt-1-17','c','Geo citations (Week 3–4)','Nairobi Business Directory, Kenya Chamber of Commerce, Yellow Pages Kenya — 3 listings','todo','W3-4','2h'],
+  ['bt-1-18','c','Linkable asset 1 planning','Research + outline Car Hire Rates in Nairobi 2026 comparison (launches Month 4)','todo','W4','2h'],
+  ['bt-1-19','d','GBP pre-check + claim','Search "Barguts Tours Nairobi" on Maps. Claim existing. Never create duplicate listing.','todo','W1','1h'],
+  ['bt-1-20','d','GBP full configuration','Name: Barguts Tours (legal only). Primary: Car Rental Agency. Secondary: Airport Shuttle, Tour Agency, Chauffeur, Transportation. Description 685 chars. Hours 07:00–19:00.','todo','W1','2h'],
+  ['bt-1-21','d','GBP services + photos + Q&A','All 5 services added. 10+ real photos. 5 Q&As pre-seeded. WhatsApp booking link. Messaging enabled.','todo','W1-2','3h'],
+  ['bt-1-22','d','Competitor GBP category audit','View Page Source for top 3 Map Pack competitors. Document all categories. Update client accordingly.','todo','W1','2h'],
+  ['bt-1-23','d','Review system setup','Generate GBP review link → Dashboard → Ask for Reviews. Create bit.ly/BargutsTours. Add CTA to email sig, WhatsApp status, invoice. Brief staff on verbal ask script.','todo','W2','2h'],
+  ['bt-1-24','e','GBP Insights baseline','Record: discovery searches, direct searches, calls, website clicks, direction requests, photo views','todo','W4','1h'],
+]},
+{num:2,name:'June 2026',theme:'Safari Season Push — Decision Content + Link Building Begins',tasks:[
+  ['bt-2-1','a','Monthly tech health check','GSC index coverage review. Submit any new priority pages. Check for new 404s. CWV recheck.','todo','W1','1h'],
+  ['bt-2-2','b','WRITE: Can tourists drive in Kenya with a foreign licence?','/tourists-drive-kenya-foreign-licence/ — IDP guide + payment methods. High international traffic. Jun publication deadline.','done','W1','4h'],
+  ['bt-2-3','b','WRITE: Self-drive vs car hire with driver in Nairobi','/self-drive-vs-driver-nairobi/ — Decision page. Cost table. Links → /services/self-drive/ + /services/with-driver/','done','W1-2','4h'],
+  ['bt-2-4','b','WRITE: Best car for a Kenya safari: 4WD, SUV or standard?','/best-car-kenya-safari/ — Supports /services/safari/, /fleet/4x4/. Answers 4WD question definitively. Publish Week 1 June.','done','W1','4h'],
+  ['bt-2-5','b','WRITE: Nairobi to Maasai Mara car hire & self-drive guide','/nairobi-to-maasai-mara/ — Highest-value destination page. Safari season peak. Links → /fleet/4x4/. Publish Week 1 June.','done','W1','4h'],
+  ['bt-2-6','b','PUBLISH all Month 2 articles to CMS','Upload. FAQPage schema. Canonical. Internal links. Mon 1 June deadline for safari pages.','todo','W1-2','3h'],
+  ['bt-2-7','c','Extended citations','Africa Travel Exchange, Lonely Planet listings, Expat Arrivals Kenya, InterNations Nairobi — 4 more niche listings','todo','W1-2','3h'],
+  ['bt-2-8','c','Geo citations continued','Nairobi Yellow Pages Online, Kenya Online Business Directory — 2 more geo listings','todo','W2','1h'],
+  ['bt-2-9','c','Niche edits — 5–8 placements','VA prospecting: travel blogs, Kenya/Africa expat sites, car blogs. Target: homepage. Pitch value-add framing.','todo','W2-4','5h'],
+  ['bt-2-10','c','Resource page outreach','10–20 prospects: Expat Kenya sites, Kenya Tourism Board, Chamber of Commerce. Target: homepage links.','todo','W2-4','4h'],
+  ['bt-2-11','c','Social profiles created','LinkedIn, Facebook, Twitter/X, Pinterest — all complete. Start weekly posting on all profiles.','todo','W1','3h'],
+  ['bt-2-12','c','Tier 2 links','2–3 Web 2.0 posts (Blogger, Medium, WordPress.com) pointing to Month 1 citations','todo','W3-4','2h'],
+  ['bt-2-13','c','Broken link prospecting','Build Ahrefs list of competitor 404 pages with existing backlinks — list only (execute Month 3)','todo','W4','3h'],
+  ['bt-2-14','d','GBP posting system live — 3+/week','Begin 5-type rotation: Mon=Offer, Tue=Educational, Wed=Service update, Fri=Testimonial, Sat=Local relevance','todo','W1','2h'],
+  ['bt-2-15','d','June GBP post calendar — 15 posts','As per gbp-strategy.md D5 calendar: 2 Jun–21 Jun. All 5 types. UTM tracking on every link.','todo','W1-4','7h'],
+  ['bt-2-16','d','Review automation sequence go-live','CRM trigger: "Trip Returned". Step 1: WhatsApp 2–4hrs after return. Step 2: Email +3 days. Step 3: WhatsApp +4 days. Max 3 messages total.','todo','W1','2h'],
+  ['bt-2-17','d','Review target: 2–4 new reviews','Monitor velocity. Respond to all reviews within 24 hours.','todo','W1-4','1h'],
+  ['bt-2-18','e','Month 2 report','Content indexed, GBP impressions baseline, early keyword movement, citation count update','todo','W4','2h'],
+]},
+{num:3,name:'July 2026',theme:'Bridge Pages Begin — Driving Guides + Digital PR Campaign 1',tasks:[
+  ['bt-3-1','a','Q1 Quarterly technical audit','Full crawl (Screaming Frog): errors, CWV scores, indexation, redirect chains, schema validation. Fix within 48hrs.','todo','W1','5h'],
+  ['bt-3-2','a','Internal link additions','Add contextual links from all newly published content to relevant money pages. Keyword-rich anchors.','todo','W3-4','2h'],
+  ['bt-3-3','b','WRITE: Driving in Nairobi: Traffic tips for visitors','/driving-in-nairobi-tips/ — Bridge page. Linker pool: hotels, expat sites, embassies. Absorbs 14 supplementary queries.','done','W1-2','4h'],
+  ['bt-3-4','b','WRITE: Is it safe to self-drive in Kenya?','/is-it-safe-self-drive-kenya/ — Reassurance content. High conversion impact. Links → /services/self-drive/','done','W1-2','4h'],
+  ['bt-3-5','b','WRITE: Nairobi to Mombasa car hire & road trip guide','/nairobi-to-mombasa/ — 500 km route. Road conditions, stops, car type. Links → /fleet/4x4/','done','W2-3','4h'],
+  ['bt-3-6','b','WRITE: Self-drive safari from Nairobi: Complete planning guide','/self-drive-safari-nairobi/ — Pillar for safari cluster. Links → /services/safari/, all 8 destination pages.','done','W2-3','5h'],
+  ['bt-3-7','b','PUBLISH all Month 3 articles to CMS','Upload, schema, canonical, internal links verified.','todo','W3','3h'],
+  ['bt-3-8','c','DIGITAL PR CAMPAIGN 1 — Data study written & published','Headline: "Nairobi Car Hire Is 23% Cheaper Than Kampala — New Data." Sources: Barguts rate data + public platforms.','todo','W1-2','8h'],
+  ['bt-3-9','c','Digital PR — 50–80 journalist pitches','Tier 1: Business Daily Africa, The Standard Kenya, Nairobi News, Expat Arrivals. Tier 2: SafariBookings blog, Lonely Planet Africa, TripAdvisor travel blog. Tier 3: Kenya expat Facebook groups, local lifestyle blogs.','todo','W2-4','6h'],
+  ['bt-3-10','c','Guest post prospect list built','30–50 prospects: travel blogs, expat sites, Kenya lifestyle blogs. Score each ≥6/10 (traffic, relevance, outbound quality, spam check).','todo','W1-2','4h'],
+  ['bt-3-11','c','Guest posts 1–2 published','From Month 2 outreach. Anchors: 1x partial match, 1x branded. 1–2 contextual links per post.','todo','W3-4','6h'],
+  ['bt-3-12','c','Niche edits — 8–12 placements','VA prospecting 20–30/day. Targets: homepage, /airport-transfers/. Follow-up Day 3 one time only.','todo','W1-4','6h'],
+  ['bt-3-13','c','Broken link execution','Close 3–5 from Month 2 prospect list. Pitch: fix-first framing.','todo','W2-3','3h'],
+  ['bt-3-14','c','Forum links — 3–5/week','Kenya Expats forums, TripAdvisor Africa forum, Reddit r/Kenya. Target: bridge pages.','todo','W1-4','4h'],
+  ['bt-3-15','c','Resource page outreach','10–20 prospects: embassy resource lists, hotel concierge pages, NGO lists. Target: bridge pages.','todo','W3-4','4h'],
+  ['bt-3-16','c','Tier 2 + Tier 3 support','5–10 Web 2.0 and forum posts supporting Month 2–3 Tier 1 links','todo','W3-4','3h'],
+  ['bt-3-17','d','July GBP post calendar — 12+ posts','5-type rotation continues. Safari season messaging dominant. UTM on all links.','todo','W1','6h'],
+  ['bt-3-18','d','Q1 GBP quarterly refresh','Competitor category re-audit. Update description for safari season focus. Review all Q&As. Add new services if any.','todo','W1','2h'],
+  ['bt-3-19','d','Review target: 2–4 reviews','Sequence active. Respond to all reviews within 24 hours.','todo','W1-4','1h'],
+  ['bt-3-20','e','Month 3 report','Organic impressions, top keywords entering top 20, GBP clicks delta, PR pitches sent','todo','W4','2h'],
+]},
+{num:4,name:'August 2026',theme:'Linkable Assets Launch + Bridge Page + Scaling Outreach',tasks:[
+  ['bt-4-1','b','WRITE: ASSET — Top 10 road trips from Nairobi','/top-road-trips-nairobi/ — PRIMARY linkable asset. Links to all 8 destination pages. Tourism board outreach target.','done','W1-2','5h'],
+  ['bt-4-2','b','WRITE: Best places to visit in Nairobi: Complete tourist guide','/best-places-visit-nairobi/ — Bridge page. Embassy, hotel, tourism linker pool. 3,000 words. High-priority.','done','W1-2','5h'],
+  ['bt-4-3','b','WRITE: Insurance for rental cars in Kenya: Complete guide','/car-hire-insurance-kenya/ — Trust content. FAQPage schema. Absorbs excess/CDW queries.','done','W2-3','4h'],
+  ['bt-4-4','b','WRITE: Nairobi to Nakuru car hire & road trip guide','/nairobi-to-nakuru/ — Lake Nakuru NP. ~160 km. Park fees table included.','done','W2-3','4h'],
+  ['bt-4-5','b','PUBLISH all Month 4 articles to CMS','Upload, schema, canonical, internal links verified.','todo','W3','3h'],
+  ['bt-4-6','b','Asset outreach — "Top 10 road trips from Nairobi"','Pitch to: Kenya Tourism Board, Lonely Planet Africa, Expat Arrivals Kenya, hotel concierge pages, safari booking platforms (30–50 pitches)','todo','W3-4','5h'],
+  ['bt-4-7','c','Niche edits — 10–15 placements','Rotate across: all money pages + bridge pages. VA system 30–50 prospects/day.','todo','W1-4','7h'],
+  ['bt-4-8','c','Guest posts — 4–8 published','1–2/week from expanded pipeline. Anchors: mix branded/partial/exact per C4 ratios.','todo','W1-4','8h'],
+  ['bt-4-9','c','Broken link sweep','New competitor 404 audit. Close 3–5 more placements targeting bridge pages.','todo','W2','3h'],
+  ['bt-4-10','c','Reverse relevance — /kenya-road-trip-guide/','15–25 outreach prospects: travel blogs, expat sites targeting road trip content.','todo','W3-4','4h'],
+  ['bt-4-11','c','Forum links — 15–20/month','Daily: Reddit r/Kenya, r/travel, TripAdvisor Africa forum. Target: bridge pages.','todo','W1-4','4h'],
+  ['bt-4-12','c','Tier 2 links — 10–15','Support all new Tier 1 links from this month. Web 2.0 + forums.','todo','W3-4','3h'],
+  ['bt-4-13','d','August GBP post calendar — 12+ posts','Destination/asset focus. Maasai Mara, Nakuru, road trip posts. UTM tracking.','todo','W1','6h'],
+  ['bt-4-14','d','Review target: 4–8 reviews','Sequence active. Track velocity in GBP Insights.','todo','W1-4','1h'],
+  ['bt-4-15','e','Month 4 report','CTR gains, top 10 keyword entries, content indexed count, review total, RD count','todo','W4','2h'],
+]},
+{num:5,name:'September 2026',theme:'Car Hire Basics + Comparison Content + Asset 2 Outreach',tasks:[
+  ['bt-5-1','b','WRITE: Cheap car hire in Nairobi: Budget options under KES 5,000/day','/cheap-car-hire-nairobi/ — Price-sensitive visitors. Vehicle type rate table. Links → /fleet/ pages.','done','W1-2','4h'],
+  ['bt-5-2','b','WRITE: Car hire vs taxi in Nairobi: Cost and convenience compared','/car-hire-vs-taxi-nairobi/ — Decision-stage. Cost-per-day comparison table. High conversion page.','done','W1-2','4h'],
+  ['bt-5-3','b','WRITE: Manual vs automatic car hire in Nairobi: Which should you choose?','/manual-vs-automatic-car-hire-nairobi/ — Kenya context (LHD), tourist perspective, fleet split data.','done','W2-3','4h'],
+  ['bt-5-4','b','WRITE: Nairobi to Kisumu car hire & driving guide','/nairobi-to-kisumu/ — B1 highway, ~370 km. Western Kenya content cluster.','done','W2-3','4h'],
+  ['bt-5-5','b','PUBLISH all Month 5 articles to CMS','Upload, schema, canonical, internal links verified.','todo','W3','3h'],
+  ['bt-5-6','c','Niche edits — 10–15 placements','Rotate across all pages. VA prospecting ongoing.','todo','W1-4','7h'],
+  ['bt-5-7','c','Guest posts — 4–8 published','Target DA 20+ sites. Topics: Kenya road trip, self-drive guide, airport transfer tips.','todo','W1-4','8h'],
+  ['bt-5-8','c','Road trip routes asset outreach (Asset 2)','20–30 pitches to tourism sites, travel blogs, safari booking platforms.','todo','W2-4','5h'],
+  ['bt-5-9','c','Reverse relevance — /renting-a-car-in-kenya/','15–25 outreach prospects: expat sites, relocation guides, travel comparison sites.','todo','W3-4','4h'],
+  ['bt-5-10','c','Resource page outreach','10–20 prospects: hotel concierge pages, embassy resource lists. Target: bridge pages.','todo','W3-4','4h'],
+  ['bt-5-11','c','Podcast prospect list built','30–50 Kenya/Africa travel + business podcasts. Criteria: active 60 days, accepts guests, relevant audience.','todo','W4','3h'],
+  ['bt-5-12','c','Tier 2 + Tier 3 — 10–15 links','Support all active Tier 1 links from Months 3–5.','todo','W3-4','3h'],
+  ['bt-5-13','c','Monthly backlink audit','Anchor text distribution check. Lost links. Gap vs competitors. If exact match >20% — pause.','todo','W4','2h'],
+  ['bt-5-14','d','September GBP post calendar — 12+ posts','Comparison/cost focus. Price transparency posts. UTM tracking.','todo','W1','6h'],
+  ['bt-5-15','d','Review target: 4–8 reviews','Cumulative target: 10–20 reviews by end of Month 5.','todo','W1-4','1h'],
+  ['bt-5-16','e','Month 5 report','Organic sessions trend, Map Pack position, link velocity, review count delta','todo','W4','2h'],
+]},
+{num:6,name:'October 2026',theme:'Route Expansion + Bridge Pages + Mid-Campaign Review',tasks:[
+  ['bt-6-1','a','Q2 Quarterly technical audit','Thin pages, content cannibalization, internal link audit, page speed retest, schema re-validation.','todo','W1','5h'],
+  ['bt-6-2','b','WRITE: Kenya road rules: Speed limits, police checks & matatus','/kenya-road-rules/ — Bridge page. Linker pool: travel safety sites, embassies, expat guides.','done','W1-2','4h'],
+  ['bt-6-3','b','WRITE: Fuel prices in Kenya: How to budget for a road trip','/fuel-prices-kenya-road-trip/ — Data page. Update monthly. KES/km cost table by vehicle type. Linkable.','done','W1-2','4h'],
+  ['bt-6-4','b','WRITE: Nairobi to Eldoret car hire & driving guide','/nairobi-to-eldoret/ — A104 route, ~314 km. Great Rift Valley viewpoints.','done','W2-3','4h'],
+  ['bt-6-5','b','WRITE: Checklist: What to inspect before accepting a rental car in Kenya','/rental-car-inspection-checklist-kenya/ — 15-point listicle. Linkable. Social share potential.','done','W2-3','3h'],
+  ['bt-6-6','b','PUBLISH all Month 6 articles to CMS','Upload, schema, canonical, internal links verified.','todo','W3','3h'],
+  ['bt-6-7','c','Niche edits — 12–18 placements','Scale up. All pages rotating.','todo','W1-4','8h'],
+  ['bt-6-8','c','Guest posts — 4–8 published','All money pages targeted. 1–2/week pace.','todo','W1-4','8h'],
+  ['bt-6-9','c','Podcast appearances — 1–2 secured','From Month 5 list. Pitch topic: "Why local car hire wins vs franchises in East Africa." Secure show notes link.','todo','W2-4','4h'],
+  ['bt-6-10','c','Reverse relevance — /nairobi-travel-guide/','20–30 outreach prospects: hotel websites, tourism boards, embassy resource pages.','todo','W3-4','4h'],
+  ['bt-6-11','c','Forum links daily — 15–20/month','Maintain daily forum posting. Vary threads and platforms.','todo','W1-4','4h'],
+  ['bt-6-12','c','Tier 2 + Tier 3 — 10–15 links','Support Months 4–6 Tier 1 links.','todo','W3-4','3h'],
+  ['bt-6-13','c','Monthly backlink audit','Anchor distribution. Exact match check — if >20% pause for 4–6 weeks.','todo','W4','2h'],
+  ['bt-6-14','d','October GBP post calendar — 12+ posts','Route/driving guide focus. Kenya road rules content.','todo','W1','6h'],
+  ['bt-6-15','d','Q2 GBP quarterly refresh','Update description for seasonal relevance. Review categories vs competitors. Re-audit Q&As.','todo','W1','2h'],
+  ['bt-6-16','d','Review target: 4–8 reviews','Cumulative: 18–36 by end of Month 6.','todo','W1-4','1h'],
+  ['bt-6-17','e','Month 6 MID-CAMPAIGN REPORT','Full 6-month review: rankings wins, traffic growth, RD count, Map Pack entry, review total, gaps, next 6-month priorities.','todo','W4','5h'],
+]},
+{num:7,name:'November 2026',theme:'Pre-Holiday Content + Fleet Comparisons + Digital PR 2',tasks:[
+  ['bt-7-1','b','WRITE: Best cars for road trips in Kenya: SUV, sedan or 4WD?','/best-cars-road-trips-kenya/ — Hub page. Links to all /fleet/ pages. FAQ schema. Month 7 deadline.','done','W1-2','4h'],
+  ['bt-7-2','b','WRITE: Most fuel-efficient rental cars in Kenya: Models compared','/fuel-efficient-rental-cars-kenya/ — Data table: KES/km by model. Linkable asset potential.','done','W1-2','4h'],
+  ['bt-7-3','b','WRITE: Short-term vs long-term car rental in Nairobi','/short-vs-long-term-car-rental-nairobi/ — Supports /services/corporate/. Cost breakdowns included.','done','W2-3','4h'],
+  ['bt-7-4','b','WRITE: Nairobi to Kisii car hire & road trip guide','/nairobi-to-kisii/ — B1/A1 route ~270 km.','done','W2-3','4h'],
+  ['bt-7-5','b','PUBLISH all Month 7 articles to CMS','Upload, schema, canonical, internal links verified.','todo','W3','3h'],
+  ['bt-7-6','c','DIGITAL PR CAMPAIGN 2 — "Kenya Holiday Travel Surge"','Newsjacking angle: holiday season demand forecast. Data: Google Trends for "car hire Nairobi" + "Kenya holiday" YoY. Pre-book message.','todo','W1-2','8h'],
+  ['bt-7-7','c','Digital PR — 80–100 journalist pitches','Kenya travel media, international expat publications, holiday season verticals.','todo','W2-4','6h'],
+  ['bt-7-8','c','Podcast appearances — 2–3 secured','PR + Podcast hybrid: pitch data to journalists AND podcast hosts simultaneously.','todo','W2-4','4h'],
+  ['bt-7-9','c','Niche edits — 15–20 placements','Scale up. All pages rotating. VA system at full velocity.','todo','W1-4','8h'],
+  ['bt-7-10','c','Guest posts — 4–8 published','All money pages. Anchor text ratios reviewed monthly.','todo','W1-4','8h'],
+  ['bt-7-11','c','Distance calculator tool (Asset 3) launched','Interactive Nairobi→destination distance+cost calculator. Pitch to embed to 20–30 bloggers.','todo','W3-4','6h'],
+  ['bt-7-12','c','Competitor link gap audit','Replicate all link sources from top 3 local competitors. Build prospecting list.','todo','W4','3h'],
+  ['bt-7-13','d','November GBP post calendar — 12+ posts','Pre-holiday + fleet comparison focus. Booking urgency posts.','todo','W1','6h'],
+  ['bt-7-14','d','Review target: 6–10 reviews','Cumulative: 30–50 reviews by end of Month 7.','todo','W1-4','1h'],
+  ['bt-7-15','e','Month 7 report','Map Pack position, organic sessions, fleet page traffic, review count, RD milestone','todo','W4','2h'],
+]},
+{num:8,name:'December 2026',theme:'Holiday Peak — High-Intent Content + Maintenance Mode Links',tasks:[
+  ['bt-8-1','b','WRITE: Car hire Nairobi without deposit: How it works','/car-hire-nairobi-no-deposit/ — Transactional. High buyer intent. Publish early December for holiday bookers.','done','W1','4h'],
+  ['bt-8-2','b','WRITE: Car hire Nairobi with unlimited mileage: What to know','/car-hire-nairobi-unlimited-mileage/ — Long-distance hirers. Holiday road trippers.','done','W1-2','4h'],
+  ['bt-8-3','b','REFRESH: /car-hire-nairobi-cost/ — holiday update','Update vehicle prices for holiday season. Add December/January seasonal rate data. Re-pitch to journalists.','todo','W1-2','3h'],
+  ['bt-8-4','b','REFRESH: /top-road-trips-nairobi/ — holiday routes','Add holiday route suggestions (Maasai Mara, Mombasa for Christmas). Update map.','todo','W1-2','2h'],
+  ['bt-8-5','b','PUBLISH Month 8 new articles to CMS','Upload, schema, canonical. Prioritise early December publication.','todo','W1-2','2h'],
+  ['bt-8-6','c','Niche edits — 10–12 placements (reduced volume)','Maintenance mode. Quality over quantity in holiday season.','todo','W1-4','6h'],
+  ['bt-8-7','c','Guest posts — 2–4 published','1/week pace. Holiday travel topics.','todo','W1-4','5h'],
+  ['bt-8-8','c','Podcast appearance — 1 secured','From existing pipeline.','todo','W2-3','3h'],
+  ['bt-8-9','c','Tier 2 + Tier 3 — 15–20 links','Support all active Tier 1 links. Web 2.0 + social signals.','todo','W3-4','4h'],
+  ['bt-8-10','c','Monthly backlink audit','Anchor distribution review. Lost links check. DR update.','todo','W4','2h'],
+  ['bt-8-11','d','December GBP post calendar — 12+ posts','Holiday promos, booking urgency, fleet availability, festive themes.','todo','W1','6h'],
+  ['bt-8-12','d','Review target: 6–10 reviews (peak season)','Peak enquiry volume = peak review opportunity. Push WhatsApp sequence hard.','todo','W1-4','1h'],
+  ['bt-8-13','e','Month 8 report','Holiday season traffic, conversion indicators, call volume, enquiry volume, review total','todo','W4','2h'],
+]},
+{num:9,name:'January 2027',theme:'New Year Push — Route Completion + Assets 4 & 5 Launch',tasks:[
+  ['bt-9-1','a','Q3 Quarterly technical audit','Competitor gap refresh, new keyword opportunities from GSC data, Core Web Vitals retest, schema check.','todo','W1','5h'],
+  ['bt-9-2','b','WRITE: Nairobi to Nanyuki car hire & Mount Kenya road trip','/nairobi-to-nanyuki/ — Mount Kenya gateway. ~200 km. Links → /fleet/4x4/','done','W1-2','4h'],
+  ['bt-9-3','b','WRITE: Nairobi to Meru car hire & road trip guide','/nairobi-to-meru/ — Meru National Park angle. ~240 km.','done','W1-2','4h'],
+  ['bt-9-4','b','WRITE: Best weekend getaways from Nairobi by car','/weekend-getaways-nairobi/ — Lifestyle content. Broad linker pool. Absorbs 7 supplementary queries.','done','W2-3','5h'],
+  ['bt-9-5','b','WRITE: How to get around Nairobi: Car hire, Uber or public transport?','/how-to-get-around-nairobi/ — Bridge page. Hotel/embassy linker pool.','done','W2-3','4h'],
+  ['bt-9-6','b','PUBLISH all Month 9 articles to CMS','Upload, schema, canonical, internal links verified.','todo','W3','3h'],
+  ['bt-9-7','c','Niche edits — 15–20 placements','Resume full velocity. VA system back at scale.','todo','W1-4','8h'],
+  ['bt-9-8','c','Guest posts — 4–8 published','All money pages + bridge pages rotating.','todo','W1-4','8h'],
+  ['bt-9-9','c','ASSET 4: Kenya National Park Entry Fees 2027 — launched + outreach','Build + publish asset. 30–40 pitches to tourism sites, safari companies, embassies, school trip planners.','todo','W2-3','6h'],
+  ['bt-9-10','c','ASSET 5: Nairobi Emergency & Roadside Contacts Directory — launched + outreach','Build + publish directory asset. 30–40 pitches to expat sites, embassies, travel safety resources.','todo','W3-4','6h'],
+  ['bt-9-11','c','Podcast appearances — 2–3 secured','Authority stacking. All appearances driving show notes + bio links.','todo','W2-4','4h'],
+  ['bt-9-12','c','Resource page outreach (embassy angle)','Use park fees asset to get into embassy Kenya travel pages and NGO resource lists.','todo','W3-4','4h'],
+  ['bt-9-13','c','Reverse relevance audit','Review all 3 bridge pages. Reinforce weakest with additional cluster content and outreach.','todo','W4','2h'],
+  ['bt-9-14','d','January GBP post calendar — 12+ posts','New Year focus, road trip season, resolution travel posts.','todo','W1','6h'],
+  ['bt-9-15','d','Q3 GBP quarterly refresh','Update description (holiday/New Year focus). Category re-audit. Photo refresh. Q&A review.','todo','W1','2h'],
+  ['bt-9-16','d','Review target: 6–10 reviews. Cumulative: 50–70 total','Mid-campaign milestone check against D6 velocity targets.','todo','W1-4','1h'],
+  ['bt-9-17','e','Month 9 report','Conversion rate indicators, call volume, booking enquiry trend, review velocity, Map Pack hold','todo','W4','2h'],
+]},
+{num:10,name:'February 2027',theme:'Nairobi Travel Cluster + Reliability Content + Digital PR 3',tasks:[
+  ['bt-10-1','b','WRITE: Nairobi 3-day travel itinerary: What to see and do','/nairobi-3-day-itinerary/ — Car hire CTA embedded in each day. Links → homepage, /services/','done','W1-2','4h'],
+  ['bt-10-2','b','WRITE: Best time to visit Kenya: Travel and car hire guide','/best-time-visit-kenya/ — Seasonal content. Safari/long-rains breakdown. Broad linker pool.','done','W1-2','4h'],
+  ['bt-10-3','b','WRITE: Most reliable rental cars in Kenya: Brands and models ranked','/reliable-rental-cars-kenya/ — Toyota fleet positioning. Trust content. FAQPage schema.','done','W2-3','4h'],
+  ['bt-10-4','b','WRITE: Safest rental cars in Kenya: What to look for','/safest-rental-cars-kenya/ — Safety features checklist. FAQPage schema.','done','W2-3','4h'],
+  ['bt-10-5','b','PUBLISH all Month 10 articles to CMS','Upload, schema, canonical, internal links verified.','todo','W3','3h'],
+  ['bt-10-6','c','DIGITAL PR CAMPAIGN 3 — "Nairobi Car Hire Market Report 2027"','Most powerful format. Annual data report. Data: Barguts booking trends, search volume (Google Trends), price comparison vs East Africa. Key findings: price trends, popular routes, vehicle demand, peak seasons.','todo','W1-2','10h'],
+  ['bt-10-7','c','Digital PR — 150+ journalist pitches','Tier 1: Business Daily Africa, The Standard, Nation Africa, Lonely Planet, Expat Arrivals, Safari companies. Tier 2: Kenya travel blogs, regional business publications. Tier 3: Africa forums, social.','todo','W2-4','8h'],
+  ['bt-10-8','c','Niche edits — 15–20 placements','Full velocity maintained.','todo','W1-4','8h'],
+  ['bt-10-9','c','Guest posts — 4–8 published','All money pages. Authority targets DR40+ where possible.','todo','W1-4','8h'],
+  ['bt-10-10','c','Competitor link gap FINAL audit','Replicate all top-3 competitor link sources not yet acquired. Final gap-close push.','todo','W4','4h'],
+  ['bt-10-11','c','Podcast hosts — pitch PR data','Pitch report data to 5–10 podcast hosts. Hybrid journalist+podcast outreach simultaneously.','todo','W3-4','3h'],
+  ['bt-10-12','d','February GBP post calendar — 12+ posts','Nairobi travel + itinerary focus. Valentine\'s trip posts. Corporate hire.','todo','W1','6h'],
+  ['bt-10-13','d','Review target: 8–12 reviews. Cumulative: 70–90 total.','Approach 100-review milestone. Track in GBP Insights.','todo','W1-4','1h'],
+  ['bt-10-14','e','Month 10 report','Pipeline revenue attributed to SEO, ranking positions, RD count vs target, review total','todo','W4','2h'],
+]},
+{num:11,name:'March 2027',theme:'Final Content Pages — Topical Saturation Complete',tasks:[
+  ['bt-11-1','b','WRITE: Best car hire companies in Nairobi: 2026 honest comparison','/best-car-hire-companies-nairobi/ — Competitive page. Position Barguts vs Sixt/Avis/Budget. Local vs franchise angle.','done','W1-2','4h'],
+  ['bt-11-2','b','WRITE: Can I cross borders with a rental car from Kenya?','/cross-border-rental-car-kenya/ — Uganda, Tanzania crossings. Unique high-intent query. Needs creative depth.','done','W1-2','4h'],
+  ['bt-11-3','b','WRITE: Driving Guide to Nairobi National Park','/nairobi-national-park-driving-guide/ — Gate info, fees, best car type. Links → /fleet/suv/','done','W2-3','4h'],
+  ['bt-11-4','b','WRITE: How to Plan a Day Trip to Ngong Hills from Nairobi','/ngong-hills-day-trip-nairobi/ — Local destination. Route + car guide.','done','W2-3','4h'],
+  ['bt-11-5','b','PUBLISH all Month 11 articles to CMS','Upload, schema, canonical, internal links verified.','todo','W3','3h'],
+  ['bt-11-6','c','Niche edits — 18–25 placements','Compound phase. Full VA system maximum velocity.','todo','W1-4','10h'],
+  ['bt-11-7','c','Guest posts — 4–8 published','Full weekly pace. All pages covered.','todo','W1-4','8h'],
+  ['bt-11-8','c','All ongoing tactics maintained','Forum: daily. Tier 2: 15–20 links. Social: weekly posts. Podcast: continue appearances.','todo','W1-4','6h'],
+  ['bt-11-9','c','Year 2 strategy brief — begin outline','Gap analysis from GSC. Identify top keyword opportunities not yet covered. New cluster ideas.','todo','W4','4h'],
+  ['bt-11-10','d','March GBP post calendar — 12+ posts','Company comparison, trustworthiness, testimonials focus.','todo','W1','6h'],
+  ['bt-11-11','d','Review target: 8–12 reviews. Cumulative: 80–100+ total.','Push toward 100-review milestone.','todo','W1-4','1h'],
+  ['bt-11-12','e','Month 11 report','Ranking positions, organic sessions, Map Pack hold, review velocity, DR vs target','todo','W4','2h'],
+]},
+{num:12,name:'April 2027',theme:'Final Article + Annual Audit + Year 2 Strategy',tasks:[
+  ['bt-12-1','a','Q4 Annual technical audit','Full site crawl: errors, CWV, indexation, redirect chains, schema. Content: thin pages, cannibalization. Links: toxic links, anchor distribution. GBP: category drift, citation health, review velocity.','todo','W1-2','8h'],
+  ['bt-12-2','b','WRITE: Is Nairobi safe for tourists? Honest guide for visitors','/is-nairobi-safe-tourists/ — Reassurance content. Hotel/expat linker pool. Article #43 — topical map complete.','done','W1','4h'],
+  ['bt-12-3','b','PUBLISH Month 12 article + any pending content','All 43 articles live on CMS. Verify all canonical, schema, internal links.','todo','W2','2h'],
+  ['bt-12-4','b','Full content audit','Thin pages, cannibalization check, refresh top 10 performers (update stats, deepen FAQs, improve title tags). GSC data drives priority.','todo','W2-3','5h'],
+  ['bt-12-5','b','Year 2 topical map','Identify content gaps from GSC data (high impressions, low clicks). Plan new keyword clusters for Year 2 calendar.','todo','W3-4','4h'],
+  ['bt-12-6','c','Annual link audit — 10-step framework','1. Domain overview. 2. RD quality %. 3. Anchor text profile (risk). 4. Top linked pages. 5. Link type classification. 6. Toxic link/disavow. 7. Velocity analysis. 8. Competitor benchmark. 9. Opportunity mapping. 10. Year 2 brief.','todo','W1-2','8h'],
+  ['bt-12-7','c','Niche edits — 15–20 (maintenance)','Keep velocity alive during audit period.','todo','W1-4','8h'],
+  ['bt-12-8','c','Guest posts — 2–4','Maintenance pace.','todo','W1-4','5h'],
+  ['bt-12-9','c','Year 2 link strategy brief complete','Based on audit findings. 12-month link plan for Year 2.','todo','W4','4h'],
+  ['bt-12-10','d','GBP annual optimization review','Refresh: categories, description, photos, services, products. Compare vs top Map Pack competitors again.','todo','W2-3','3h'],
+  ['bt-12-11','d','Q4 GBP quarterly refresh + review response audit','All reviews responded to. Q&A up to date. Photos refreshed.','todo','W1','3h'],
+  ['bt-12-12','d','Review target: 8–12 reviews. Milestone: 100+ cumulative.','Year-end review count milestone.','todo','W1-4','1h'],
+  ['bt-12-13','e','12-MONTH CAMPAIGN PERFORMANCE REPORT','Full annual: ranking positions (all money pages), organic sessions (MoM trend), RD count, DR achieved, GBP call volume, review total, Map Pack position, leads/revenue attributed.','todo','W3-4','8h'],
+  ['bt-12-14','e','Year 2 strategy presentation for client','ROI summary + Year 2 plan deck. Present to client. Secure renewal.','todo','W4','5h'],
+]},
+];
+
+// ─── GUARDIAN PEST CONTROL DATA ────────────────────────────────────────
+const GPC=[
+{num:1,name:'May 2026',theme:'Foundation — Website, Strategy Docs & Campaign Setup',tasks:[
+  ['gpc-1-1','a','Website build: semantic HTML service pages + location pages','Homepage, exterminator page, rodent control page, bed bugs page, ant control page, wasp removal page. All with schema markup.','todo','W1-2','10h'],
+  ['gpc-1-2','a','Pre-launch technical setup','HTTPS, canonical, robots.txt, XML sitemap → GSC. All money pages return 200. No erroneous noindex.','todo','W1','3h'],
+  ['gpc-1-3','a','Schema installed','LocalBusiness (homepage), Service (each service page), FAQPage (blog pages), BreadcrumbList (all pages).','todo','W1-2','3h'],
+  ['gpc-1-4','a','Tracking live','GA4 installed + GSC verified. Conversion events: phone click-to-call, contact form, quote request.','todo','W1','2h'],
+  ['gpc-1-5','a','Competitor analysis','Orkin Kent, Terminix Kent + 3 local Map Pack competitors: DR, top pages, GBP categories, top linked content.','todo','W1-2','4h'],
+  ['gpc-1-6','b','Keyword research + cluster map','Full keyword map Excel: pest control Kent WA + all service clusters + location modifiers. Output: keyword-map.xlsx','todo','W2-3','5h'],
+  ['gpc-1-7','b','12-month content calendar','Month-by-month editorial plan: seasonal demand (ants/wasps summer, rodents autumn, prevention winter).','todo','W3','3h'],
+  ['gpc-1-8','b','Campaign Gantt chart (HTML)','12-month visual roadmap. All 5 tracks. Save to clients/guardian-pest-control/campaign-gantt.html','todo','W3','4h'],
+  ['gpc-1-9','b','WRITE: What does a pest exterminator do? (how it works)','/what-does-an-exterminator-do/ — Trust + educational. Top-of-funnel. Absorbs process FAQs.','todo','W2-3','4h'],
+  ['gpc-1-10','b','WRITE: How to prepare your home for pest control treatment','/how-to-prepare-for-pest-control/ — Pre-service prep. Reduces booking friction. FAQ schema.','todo','W3','4h'],
+  ['gpc-1-11','b','WRITE: /review-us/ page','/review-us/ — Review funnel. Links to bit.ly/GuardianPestReview. Goes live Week 1.','todo','W1','2h'],
+  ['gpc-1-12','b','PUBLISH Month 1 articles to CMS','Upload HTML. Add FAQPage schema. Set canonical. Verify internal links.','todo','W4','2h'],
+  ['gpc-1-13','c','Backlink audit','Ahrefs full site audit. Document all existing links. Identify toxic links. Baseline DR recorded.','todo','W1','3h'],
+  ['gpc-1-14','c','Generic citations (Week 1–2)','Bing Places, Apple Maps, Foursquare, Yelp — 5 listings. Exact NAP match.','todo','W1-2','2h'],
+  ['gpc-1-15','c','Niche citations — pest control (Week 3–4)','HomeAdvisor, Angi, Thumbtack, BBB Kent WA — 4 listings','todo','W3-4','2h'],
+  ['gpc-1-16','c','Geo citations (Week 3–4)','Kent Chamber of Commerce, King County Business Directory, local directories — 3 listings','todo','W3-4','2h'],
+  ['gpc-1-17','c','Linkable asset 1 planning','Research + outline: pest control cost guide for Kent WA (launches Month 4)','todo','W4','2h'],
+  ['gpc-1-18','d','GBP pre-check + claim','Search "Guardian Pest Control Kent WA" on Maps. Claim existing. Never create duplicate.','todo','W1','1h'],
+  ['gpc-1-19','d','GBP full configuration','Name: Guardian Pest Control. Primary: Pest Control Service. Secondary: Exterminator, Home Services, Wildlife Control. Address, phone, website, hours all complete.','todo','W1','2h'],
+  ['gpc-1-20','d','GBP services + photos + Q&A','All 5 services with descriptions. 10+ real job-site photos. 5 Q&As pre-seeded. Booking link if available.','todo','W1-2','3h'],
+  ['gpc-1-21','d','Competitor GBP category audit','View Page Source for Orkin, Terminix + top 2 local Map Pack. Document all categories. Update client listing.','todo','W1','2h'],
+  ['gpc-1-22','d','Review system setup','Generate GBP review link. Create bit.ly/GuardianPestReview. CTA to email sig + invoices + tech van. Brief technicians on verbal ask script.','todo','W2','2h'],
+  ['gpc-1-23','e','Keyword tracking baseline + GBP Insights baseline','Record all target keyword positions. GBP: calls, clicks, directions, searches.','todo','W4','1h'],
+]},
+{num:2,name:'June 2026',theme:'Core Service Content + Link Building Begins + Review Sequence Live',tasks:[
+  ['gpc-2-1','a','Performance fixes','LCP <2.5s mobile (PageSpeed Insights). WebP images. CSS/JS minified. Core Web Vitals baseline logged.','todo','W1','2h'],
+  ['gpc-2-2','a','Monthly tech health check','GSC index coverage. Submit new pages. Check for 404s. Internal links added from M1 content.','todo','W1','1h'],
+  ['gpc-2-3','b','WRITE: Signs of a rodent infestation in your home','/signs-of-rodent-infestation/ — Targets homeowners researching rodent issues. FAQ schema. Links → rodent control page.','todo','W1-2','4h'],
+  ['gpc-2-4','b','WRITE: How to get rid of ants in your home (Kent WA summer guide)','/how-to-get-rid-of-ants/ — Summer demand peak (June–August). Links → ant control service page.','todo','W1','4h'],
+  ['gpc-2-5','b','WRITE: Bed bug treatment guide Kent WA','/bed-bug-treatment-kent-wa/ — High-intent local content. Treatment process, preparation, what to expect.','todo','W2-3','4h'],
+  ['gpc-2-6','b','WRITE: How long does pest control take?','/how-long-does-pest-control-take/ — FAQ content. Reduces booking friction. Internal: all service pages.','todo','W2-3','3h'],
+  ['gpc-2-7','b','PUBLISH all Month 2 articles to CMS','Upload, schema, canonical, internal links.','todo','W3','2h'],
+  ['gpc-2-8','c','Niche edits — 5–8 placements','VA prospecting: home services blogs, Seattle/WA lifestyle sites. Target: homepage.','todo','W2-4','5h'],
+  ['gpc-2-9','c','Resource page outreach','Kent city listings, King County home services directories, neighbourhood associations — 10–20 prospects.','todo','W2-4','4h'],
+  ['gpc-2-10','c','Social profiles created','Facebook (primary), Nextdoor (critical for local), LinkedIn, Google Posts active.','todo','W1','3h'],
+  ['gpc-2-11','c','Tier 2 links','2–3 Web 2.0 posts supporting Month 1 citations.','todo','W3-4','2h'],
+  ['gpc-2-12','c','Broken link prospecting','Competitor 404 pages with backlinks — list only (execute Month 3).','todo','W4','3h'],
+  ['gpc-2-13','d','GBP posting system live — 3+/week','5-type rotation: Mon=Offer, Tue=Tip, Wed=Service update, Fri=Testimonial, Sat=Local relevance. Pest-specific imagery.','todo','W1','2h'],
+  ['gpc-2-14','d','June GBP post calendar — 12+ posts','Ant season, summer pest tips, before/after posts, certification trust content, local Kent references.','todo','W1-4','6h'],
+  ['gpc-2-15','d','Review automation sequence go-live','CRM trigger: "Job Complete". Step 1: SMS/text same day 2hrs after. Step 2: Email +3 days. Step 3: Text +4 days. Max 3 messages.','todo','W1','2h'],
+  ['gpc-2-16','d','Review target: 2–4 reviews','Monitor GBP. Respond to all reviews within 24 hours.','todo','W1-4','1h'],
+  ['gpc-2-17','e','Month 2 report','Content indexed, GBP impressions, early keyword movement, citation count, first links','todo','W4','2h'],
+]},
+{num:3,name:'July 2026',theme:'Location Pages + Digital PR 1 + Guest Post Pipeline',tasks:[
+  ['gpc-3-1','a','Q1 Quarterly technical audit','Full Screaming Frog crawl: errors, CWV, indexation, redirect chains, schema validation.','todo','W1','5h'],
+  ['gpc-3-2','b','WRITE: Pest control Auburn WA','/pest-control-auburn-wa/ — Location page. South King County expansion. NAP: Kent WA. Internal: all service pages.','todo','W1-2','4h'],
+  ['gpc-3-3','b','WRITE: Pest control Renton WA','/pest-control-renton-wa/ — Location page. ~5 miles from Kent. Airport/industrial area framing.','todo','W1-2','4h'],
+  ['gpc-3-4','b','WRITE: Pest control Federal Way WA','/pest-control-federal-way-wa/ — Location page. South King County coastal corridor.','todo','W2','4h'],
+  ['gpc-3-5','b','WRITE: Pest control Covington WA','/pest-control-covington-wa/ — Location page. Suburban residential target.','todo','W2-3','4h'],
+  ['gpc-3-6','b','WRITE: Pest control SeaTac WA','/pest-control-seatac-wa/ — Location page. Airport area, high density, commercial angle.','todo','W3','4h'],
+  ['gpc-3-7','b','PUBLISH all Month 3 location pages to CMS','Schema: LocalBusiness + areaServed for each city. Canonical. Internal links verified.','todo','W3','3h'],
+  ['gpc-3-8','c','DIGITAL PR CAMPAIGN 1 — "Most Common Pests in South King County by Season"','Data hook: seasonal pest infestation data + treatment demand trends. Pitch as local pest calendar data.','todo','W1-2','8h'],
+  ['gpc-3-9','c','Digital PR — 50–80 journalist pitches','Seattle Times, South King County news, King5/KOMO local segments, home services blogs, Patch.com local.','todo','W2-4','6h'],
+  ['gpc-3-10','c','Guest post prospect list built','30–50 prospects: home services blogs, Seattle metro lifestyle, Pacific NW gardening/home sites. Score ≥6/10.','todo','W1-2','4h'],
+  ['gpc-3-11','c','Guest posts 1–2 published','From Month 2 outreach. Topics: rodent prevention, summer pests PNW.','todo','W3-4','6h'],
+  ['gpc-3-12','c','Niche edits — 8–12 placements','Scale VA system. Homepage + location pages targeted.','todo','W1-4','6h'],
+  ['gpc-3-13','c','Forum links — 3–5/week','Nextdoor Kent/Auburn/Renton, Reddit r/Seattle r/Washington, local Facebook homeowner groups.','todo','W1-4','4h'],
+  ['gpc-3-14','d','July GBP post calendar — 12+ posts','Location-specific posts (reference Auburn, Renton, Federal Way). Summer ant/wasp posts.','todo','W1','6h'],
+  ['gpc-3-15','d','Review target: 2–4 reviews','Cumulative: 4–12.','todo','W1-4','1h'],
+  ['gpc-3-16','e','Month 3 report','Location page indexing, Map Pack entry check for Kent, early ranking movements','todo','W4','2h'],
+]},
+{num:4,name:'August 2026',theme:'Summer Peak — Cost Content + Comparison Pages + Scale Outreach',tasks:[
+  ['gpc-4-1','b','WRITE: Wasp & hornet removal Kent WA','/wasp-removal-kent-wa/ — Summer demand spike. High-intent local content. Emergency framing.','todo','W1','4h'],
+  ['gpc-4-2','b','WRITE: How much does pest control cost in Kent WA?','/pest-control-cost-kent-wa/ — LINKABLE ASSET. Price by pest type, property size, treatment frequency. High intent.','todo','W1-2','5h'],
+  ['gpc-4-3','b','WRITE: DIY vs professional pest control','/diy-vs-professional-pest-control/ — Converts DIY researchers. Cost/effectiveness comparison. Links → all service pages.','todo','W2','4h'],
+  ['gpc-4-4','b','WRITE: Rodent exclusion vs extermination: Which is right for you?','/rodent-exclusion-vs-extermination/ — Comparison. Targets research phase. Links → rodent control page.','todo','W2-3','4h'],
+  ['gpc-4-5','b','PUBLISH all Month 4 articles to CMS','Upload, schema, canonical, internal links.','todo','W3','2h'],
+  ['gpc-4-6','c','Cost guide asset outreach','Pitch "pest control cost Kent WA" to home services blogs, local news, real estate sites — 20–30 pitches.','todo','W3-4','5h'],
+  ['gpc-4-7','c','Niche edits — 10–15 placements','All pages rotating. VA at full 30–50 prospects/day.','todo','W1-4','7h'],
+  ['gpc-4-8','c','Guest posts — 4–8 published','1–2/week. Home improvement, PNW lifestyle, local Kent/South King County topics.','todo','W1-4','8h'],
+  ['gpc-4-9','c','Broken link execution','Close 3–5 from Month 2 prospect list. Targeting local home services pages.','todo','W2','3h'],
+  ['gpc-4-10','c','Forum links — 15–20/month','Nextdoor, Reddit r/Seattle, local Facebook homeowner groups (wasp/ant season peak).','todo','W1-4','4h'],
+  ['gpc-4-11','c','Tier 2 links — 10–15','Support all Tier 1 links from Months 2–4.','todo','W3-4','3h'],
+  ['gpc-4-12','d','August GBP post calendar — 12+ posts','Wasp season urgency, ant infestation tips, summer pest identification posts.','todo','W1','6h'],
+  ['gpc-4-13','d','Review target: 4–8 reviews. Cumulative: 10–24.','Summer job volume = review opportunity. Push sequence.','todo','W1-4','1h'],
+  ['gpc-4-14','e','Month 4 report','Top 20 keyword entries, GBP call volume, review count, link velocity vs target','todo','W4','2h'],
+]},
+{num:5,name:'September 2026',theme:'Authority Building + Pest Prevention Assets + Autumn Preview',tasks:[
+  ['gpc-5-1','b','WRITE: Commercial pest control Kent WA','/commercial-pest-control-kent-wa/ — B2B segment. Property management, restaurants, warehouses.','todo','W1-2','4h'],
+  ['gpc-5-2','b','WRITE: Pest prevention checklist for homeowners (LINKABLE ASSET)','/pest-prevention-checklist/ — Real estate + home blog linker pool. Shareable. 10-point list with seasonal breakdown.','todo','W1-2','5h'],
+  ['gpc-5-3','b','WRITE: Signs you need professional rodent control (not DIY)','/signs-you-need-professional-rodent-control/ — Late-funnel decision content. Links → rodent control service page.','todo','W2-3','4h'],
+  ['gpc-5-4','b','WRITE: Spider control Kent WA','/spider-control-kent-wa/ — Seasonal late summer content. Includes hobo spider (PNW-specific angle).','todo','W3','3h'],
+  ['gpc-5-5','b','PUBLISH all Month 5 articles to CMS','Upload, schema, canonical, internal links.','todo','W3','2h'],
+  ['gpc-5-6','c','Pest prevention checklist asset outreach','20–30 pitches to real estate blogs, home improvement sites, PNW relocation guides.','todo','W3-4','5h'],
+  ['gpc-5-7','c','Niche edits — 10–15 placements','All pages rotating.','todo','W1-4','7h'],
+  ['gpc-5-8','c','Guest posts — 4–8 published','DA 20+ home services, Seattle metro, PNW lifestyle sites.','todo','W1-4','8h'],
+  ['gpc-5-9','c','Podcast prospect list built','30–50 home services / Seattle business / Pacific NW lifestyle podcasts.','todo','W4','3h'],
+  ['gpc-5-10','c','Tier 2 + Tier 3 support — 10–15 links','Support Months 3–5 Tier 1 links.','todo','W3-4','3h'],
+  ['gpc-5-11','c','Monthly backlink audit','Anchor distribution. Lost links. Gap vs Orkin/Terminix. Exact match check.','todo','W4','2h'],
+  ['gpc-5-12','d','September GBP post calendar — 12+ posts','Autumn rodent preview. Prevention posts. Commercial pest control content.','todo','W1','6h'],
+  ['gpc-5-13','d','Review target: 4–8 reviews. Milestone: 20+ cumulative.','Mid-campaign review milestone. Track velocity.','todo','W1-4','1h'],
+  ['gpc-5-14','e','Month 5 report','Organic sessions trend, Map Pack position, authority growth, asset outreach results','todo','W4','2h'],
+]},
+{num:6,name:'October 2026',theme:'Autumn Rodent Season — Maximum Content + Mid-Campaign Review',tasks:[
+  ['gpc-6-1','a','Q2 Quarterly technical audit','Thin pages, cannibalization, internal link audit, page speed retest, location page schema check.','todo','W1','5h'],
+  ['gpc-6-2','b','WRITE: Mouse control Kent WA','/mouse-control-kent-wa/ — Autumn peak. Mice entering homes September–November. Emergency framing.','todo','W1-2','4h'],
+  ['gpc-6-3','b','WRITE: Rat exterminator Kent WA','/rat-exterminator-kent-wa/ — Targeting rat infestation searches. Norway rat / roof rat distinction (PNW).','todo','W1-2','4h'],
+  ['gpc-6-4','b','WRITE: How to rodent-proof your home: Complete guide (LINKABLE ASSET)','/how-to-rodent-proof-your-home/ — Prevention asset. Real estate, home insurance, HOA linker pool.','todo','W2-3','5h'],
+  ['gpc-6-5','b','WRITE: Ant control Kent WA','/ant-control-kent-wa/ — Service page support. Links → ant control money page.','todo','W3','3h'],
+  ['gpc-6-6','b','PUBLISH all Month 6 articles to CMS','Upload, schema, canonical, internal links.','todo','W3','2h'],
+  ['gpc-6-7','c','Niche edits — 12–18 placements','Scale up for autumn push.','todo','W1-4','8h'],
+  ['gpc-6-8','c','Guest posts — 4–8 published','All money pages covered. Rodent-focused topics.','todo','W1-4','8h'],
+  ['gpc-6-9','c','Podcast appearances — 1–2 secured','Home services or Seattle business podcasts. Pitch: "Why autumn is rodent season in the Pacific Northwest."','todo','W2-4','4h'],
+  ['gpc-6-10','c','Rodent-proof asset outreach','20–30 pitches: real estate blogs, HOA sites, home insurance resources, PNW relocation guides.','todo','W3-4','5h'],
+  ['gpc-6-11','c','Forum links — 15–20/month','Nextdoor rodent season posts peak. Reddit r/Seattle pest threads. Local Facebook groups.','todo','W1-4','4h'],
+  ['gpc-6-12','c','Monthly backlink audit','Anchor distribution. Lost links. Exact match check.','todo','W4','2h'],
+  ['gpc-6-13','d','October GBP post calendar — 12+ posts','Rodent season maximum frequency. Urgency posts. Mouse/rat identification content.','todo','W1','6h'],
+  ['gpc-6-14','d','Q2 GBP quarterly refresh','Update description (autumn rodent focus). Category re-audit vs competitors. Refresh photos.','todo','W1','2h'],
+  ['gpc-6-15','d','Review target: 4–8 reviews. Cumulative: 24–44.','Autumn rodent jobs = high review volume opportunity.','todo','W1-4','1h'],
+  ['gpc-6-16','e','Month 6 MID-CAMPAIGN REPORT','Full 6-month review: rankings, traffic trend, Map Pack entry, RD count, review total, gaps, H2 priorities.','todo','W4','5h'],
+]},
+{num:7,name:'November 2026',theme:'Rodent Peak + Digital PR 2 + Emergency Services Content',tasks:[
+  ['gpc-7-1','b','WRITE: Attic & crawlspace pest inspection Kent WA','/attic-crawlspace-pest-inspection/ — High-value service. Rodent harbourage, insulation damage angle.','todo','W1-2','4h'],
+  ['gpc-7-2','b','WRITE: Bed bug signs: How to check your home tonight','/bed-bug-signs-home/ — High-urgency content. Step-by-step inspection guide. FAQ schema.','todo','W1-2','4h'],
+  ['gpc-7-3','b','WRITE: Emergency pest control Kent WA','/emergency-pest-control-kent-wa/ — Same-day/24-hour service. High intent. CTA every section.','todo','W2','4h'],
+  ['gpc-7-4','b','WRITE: How long until pests are gone after treatment?','/how-long-until-pests-gone/ — Post-service FAQ. Reduces callbacks. Builds trust.','todo','W2-3','3h'],
+  ['gpc-7-5','b','PUBLISH all Month 7 articles to CMS','Upload, schema, canonical, internal links.','todo','W3','2h'],
+  ['gpc-7-6','c','DIGITAL PR CAMPAIGN 2 — "Rodent Season: South King County Hotspot Data"','Data hook: rodent call volume spikes Oct–Dec in South King County. YoY comparison. Infestation hotspot mapping angle.','todo','W1-2','8h'],
+  ['gpc-7-7','c','Digital PR — 80–100 journalist pitches','Seattle Times, KING5/KOMO consumer segments, South King County news, home services media, Angi blog.','todo','W2-4','6h'],
+  ['gpc-7-8','c','Podcast appearances — 2–3 secured','PR + podcast hybrid. Pitch PR data to hosts simultaneously with media pitch.','todo','W2-4','4h'],
+  ['gpc-7-9','c','Niche edits — 15–20 placements','Full velocity. Emergency + rodent pages prioritised.','todo','W1-4','8h'],
+  ['gpc-7-10','c','Guest posts — 4–8 published','All money pages. Rodent + emergency service angles.','todo','W1-4','8h'],
+  ['gpc-7-11','c','Competitor link gap audit','Replicate all Orkin/Terminix local link sources not yet acquired.','todo','W4','3h'],
+  ['gpc-7-12','d','November GBP post calendar — 12+ posts','Rodent maximum + emergency service. Daily posts during peak weeks (Nov 1–15).','todo','W1','6h'],
+  ['gpc-7-13','d','Review target: 6–10 reviews. Cumulative: 30–54.','Peak rodent job volume. Push review sequence aggressively.','todo','W1-4','1h'],
+  ['gpc-7-14','e','Month 7 report','Rodent season traffic spike, emergency page rankings, Map Pack position, RD velocity','todo','W4','2h'],
+]},
+{num:8,name:'December 2026',theme:'CRO Audit + Winter Prevention Content + Maintenance Mode Links',tasks:[
+  ['gpc-8-1','a','CRO audit — all service pages','CTA placement, phone click-to-call prominence, quote form friction, mobile UX. Fix priority issues.','todo','W1-2','5h'],
+  ['gpc-8-2','b','WRITE: Pest control for landlords and property managers Kent WA','/pest-control-landlords-kent-wa/ — Property management vertical. Long-term contract angle. B2B content.','todo','W1-2','4h'],
+  ['gpc-8-3','b','WRITE: Year-end pest proofing guide for homeowners','/year-end-pest-proofing/ — Winter prevention. Shareable. Broad linker pool (home blogs, real estate).','todo','W2-3','4h'],
+  ['gpc-8-4','b','UPGRADE top 5 articles (CTR + depth)','Identify top 5 from GSC (high impressions, low CTR). Rewrite title tags, deepen FAQs, improve schema.','todo','W2-4','6h'],
+  ['gpc-8-5','b','PUBLISH Month 8 articles to CMS','Upload, schema, canonical, internal links.','todo','W3','2h'],
+  ['gpc-8-6','c','Niche edits — 10–12 (maintenance mode)','Reduced volume during holiday season. Quality placements only.','todo','W1-4','6h'],
+  ['gpc-8-7','c','Guest posts — 2–4 published','1/week pace. Winter pest prevention topics.','todo','W1-4','5h'],
+  ['gpc-8-8','c','Podcast appearance — 1 secured','From existing pipeline.','todo','W2-3','3h'],
+  ['gpc-8-9','c','Tier 2 + Tier 3 — 15–20 links','Support all active Tier 1 links. Web 2.0 + social signals.','todo','W3-4','4h'],
+  ['gpc-8-10','c','Monthly backlink audit','Anchor distribution. DR update. Lost links check.','todo','W4','2h'],
+  ['gpc-8-11','d','December GBP post calendar — 12+ posts','Winter prevention, holiday pest-proofing, year-end promotions.','todo','W1','6h'],
+  ['gpc-8-12','d','Review target: 6–10 reviews. Cumulative: 36–64.','Holiday season = homeowners dealing with rodent issues. Push sequence.','todo','W1-4','1h'],
+  ['gpc-8-13','e','Month 8 report','Conversion indicators, call volume, quote form completions, DR progress, review total','todo','W4','2h'],
+]},
+{num:9,name:'January 2027',theme:'New Year Scale — Near-Me Page + Seasonal Data Asset',tasks:[
+  ['gpc-9-1','a','Q3 Quarterly technical audit','Competitor gap refresh, new GSC keyword opportunities, CWV retest, NAP consistency check across all citations.','todo','W1','5h'],
+  ['gpc-9-2','b','WRITE: Pest control near me Kent WA (near-me landing page)','/pest-control-near-me-kent-wa/ — Targets high-volume mobile "near me" searches. Geo-optimised. Emergency CTA.','todo','W1-2','4h'],
+  ['gpc-9-3','b','WRITE: What pests are common in the Pacific Northwest by season? (DATA ASSET)','/pacific-northwest-pests-by-season/ — Linkable data asset. Attracts real estate, home improvement, media links.','todo','W1-2','6h'],
+  ['gpc-9-4','b','WRITE: Pest control for new homeowners Kent WA','/pest-control-new-homeowners-kent-wa/ — Targets new home purchases. First-inspection angle.','todo','W2-3','4h'],
+  ['gpc-9-5','b','WRITE: Wildlife removal Kent WA','/wildlife-removal-kent-wa/ — Squirrels, raccoons, birds. Expands service footprint.','todo','W3','4h'],
+  ['gpc-9-6','b','PUBLISH all Month 9 articles to CMS','Upload, schema, canonical, internal links.','todo','W3','2h'],
+  ['gpc-9-7','c','Niche edits — 15–20 placements','Resume full velocity.','todo','W1-4','8h'],
+  ['gpc-9-8','c','Guest posts — 4–8 published','All money pages + location pages rotating.','todo','W1-4','8h'],
+  ['gpc-9-9','c','PNW seasonal pest data asset outreach','30–40 pitches to Seattle media, home services blogs, real estate sites, school/property management resources.','todo','W3-4','5h'],
+  ['gpc-9-10','c','Podcast appearances — 2–3 secured','Authority stacking. Show notes links on all.','todo','W2-4','4h'],
+  ['gpc-9-11','c','Reverse relevance audit','Review all bridge/location pages. Reinforce weakest with additional content and outreach.','todo','W4','2h'],
+  ['gpc-9-12','d','January GBP post calendar — 12+ posts','New Year pest prevention, new homeowner welcome content, wildlife removal posts.','todo','W1','6h'],
+  ['gpc-9-13','d','Q3 GBP quarterly refresh','Update description, re-audit categories vs competitors, refresh photos with recent job images.','todo','W1','2h'],
+  ['gpc-9-14','d','Review target: 6–10 reviews. Milestone: 50+ cumulative.','Mid-Year 2 review milestone check.','todo','W1-4','1h'],
+  ['gpc-9-15','e','Month 9 report','Conversion rate, lead volume, top keyword positions, Map Pack hold, review velocity','todo','W4','2h'],
+]},
+{num:10,name:'February 2027',theme:'Map Pack Dominance Push + Digital PR 3 + More Location Pages',tasks:[
+  ['gpc-10-1','a','Map Pack technical check','NAP consistency across all citations. GBP completeness score. Service area verified. Competitor category re-audit.','todo','W1','2h'],
+  ['gpc-10-2','b','WRITE: Best pest control companies Kent WA: 2027 comparison','/best-pest-control-companies-kent-wa/ — Competitive page. Position Guardian vs Orkin/Terminix. Local trust angle.','todo','W1-2','5h'],
+  ['gpc-10-3','b','WRITE: Pest control Burien WA','/pest-control-burien-wa/ — Additional South King County location page.','todo','W2','4h'],
+  ['gpc-10-4','b','WRITE: Pest control Maple Valley WA','/pest-control-maple-valley-wa/ — Additional location page. Suburban residential.','todo','W2-3','4h'],
+  ['gpc-10-5','b','WRITE: Seasonal pest guide for Pacific Northwest homeowners','/seasonal-pest-guide-pacific-northwest/ — Comprehensive year-round guide. High linker pool.','todo','W3','5h'],
+  ['gpc-10-6','b','PUBLISH all Month 10 articles to CMS','Upload, schema, canonical, internal links.','todo','W3','2h'],
+  ['gpc-10-7','c','DIGITAL PR CAMPAIGN 3 — "Kent WA Pest Control Market Report 2027"','Annual data report. Most powerful format. Data: job volume trends, most common pest by neighbourhood, treatment cost data, seasonal demand curve.','todo','W1-2','10h'],
+  ['gpc-10-8','c','Digital PR — 150+ journalist pitches','Seattle Times, South Sound Business Journal, KIRO7/KING5, Angi editorial, home services national media.','todo','W2-4','8h'],
+  ['gpc-10-9','c','Niche edits — 15–20 placements','Full velocity.','todo','W1-4','8h'],
+  ['gpc-10-10','c','Guest posts — 4–8 published','All pages. DR 30+ targets prioritised.','todo','W1-4','8h'],
+  ['gpc-10-11','c','Competitor link gap final audit','Replicate all remaining Orkin/Terminix local Kent link sources.','todo','W4','4h'],
+  ['gpc-10-12','c','Local citation audit + cleanup','Fix any NAP inconsistencies across all directories. Add any missing relevant directories.','todo','W4','3h'],
+  ['gpc-10-13','d','February GBP post calendar — 12+ posts','Local authority content. Community involvement. Area-specific pest facts.','todo','W1','6h'],
+  ['gpc-10-14','d','Review target: 8–12 reviews. Cumulative: 58–88.','Approach 100-review milestone.','todo','W1-4','1h'],
+  ['gpc-10-15','e','Month 10 report','Map Pack 3-pack entry, GBP call volume, lead cost, DR vs target, review total','todo','W4','2h'],
+]},
+{num:11,name:'March 2027',theme:'Year-End Push — Spring Preview + Content Audit + Compound Links',tasks:[
+  ['gpc-11-1','b','WRITE: Pest control Tukwila WA','/pest-control-tukwila-wa/ — Additional location page. Industrial/commercial angle.','todo','W1-2','4h'],
+  ['gpc-11-2','b','WRITE: How to prevent ant infestations in spring (Pacific Northwest guide)','/prevent-ant-infestations-spring/ — Seasonal preview. Positions for spring demand spike. Broad linker pool.','todo','W1-2','4h'],
+  ['gpc-11-3','b','WRITE: Year-end pest inspection checklist for homeowners (ASSET)','/pest-inspection-checklist/ — Property transaction linker pool. Real estate agent distribution potential.','todo','W2-3','5h'],
+  ['gpc-11-4','b','UPGRADE + AUDIT top 10 articles','GSC data drives priority. Refresh stats, add new FAQs, improve title tags, fix any thin sections.','todo','W2-4','8h'],
+  ['gpc-11-5','b','PUBLISH Month 11 articles to CMS','Upload, schema, canonical, internal links.','todo','W3','2h'],
+  ['gpc-11-6','c','Niche edits — 18–25 placements','Compound phase maximum velocity.','todo','W1-4','10h'],
+  ['gpc-11-7','c','Guest posts — 4–8 published','All pages. Sustained weekly pace.','todo','W1-4','8h'],
+  ['gpc-11-8','c','All ongoing tactics maintained','Forum: daily. Tier 2: 15–20 links. Podcast: appearances. Social: weekly posts.','todo','W1-4','6h'],
+  ['gpc-11-9','c','Year 2 link strategy brief — begin outline','Gap analysis from GSC + Ahrefs. New cluster opportunities. Identify next 3 PR campaign angles.','todo','W4','4h'],
+  ['gpc-11-10','d','March GBP post calendar — 12+ posts','Spring pest preview. Ant season incoming. Prevention messaging.','todo','W1','6h'],
+  ['gpc-11-11','d','Review target: 8–12 reviews. Milestone: 70–100+ cumulative.','Year-end review push. Consider email campaign to past customers.','todo','W1-4','1h'],
+  ['gpc-11-12','e','Month 11 report','Ranking positions, organic sessions, Map Pack hold, revenue attribution, review total','todo','W4','2h'],
+]},
+{num:12,name:'April 2027',theme:'Annual Audit + Year 2 Strategy + Final Topical Gaps',tasks:[
+  ['gpc-12-1','a','Q4 Annual technical audit','Full crawl: errors, CWV, indexation, redirects, schema. Content: thin pages, cannibalization. Links: toxics, anchors. GBP: drift, citations, review velocity.','todo','W1-2','8h'],
+  ['gpc-12-2','b','WRITE: Final topical gap articles (from GSC data)','Identify 2–3 high-impression/low-click pages. Write supporting cluster content based on actual search data.','todo','W1-2','6h'],
+  ['gpc-12-3','b','Full content audit','Thin pages, cannibalization check, top 10 performers refreshed. All stats updated.','todo','W2-3','5h'],
+  ['gpc-12-4','b','Year 2 topical map + content calendar','Identify content gaps from GSC. New clusters for Year 2. Plan seasonal editorial schedule.','todo','W3-4','5h'],
+  ['gpc-12-5','b','PUBLISH all remaining articles to CMS','All articles live. Canonical, schema, internal links all verified.','todo','W3','2h'],
+  ['gpc-12-6','c','Annual link audit — 10-step framework','1. Domain overview. 2. RD quality %. 3. Anchor text profile. 4. Top linked pages. 5. Link type classification. 6. Toxic/disavow. 7. Velocity analysis. 8. Competitor benchmark. 9. Opportunity mapping. 10. Year 2 brief.','todo','W1-2','8h'],
+  ['gpc-12-7','c','Niche edits — 15–20 (maintenance)','Sustain velocity during audit.','todo','W1-4','8h'],
+  ['gpc-12-8','c','Guest posts — 2–4','Maintenance pace.','todo','W1-4','5h'],
+  ['gpc-12-9','c','Year 2 link strategy brief complete','Based on audit + GSC findings. 12-month link plan for Year 2.','todo','W4','4h'],
+  ['gpc-12-10','d','GBP annual optimization review','Refresh: categories, description, photos, services, products. Re-audit competitor categories.','todo','W2-3','3h'],
+  ['gpc-12-11','d','Q4 GBP quarterly refresh + citation audit','All NAP consistent. Q&As current. All reviews responded to. Photo count strong.','todo','W1','3h'],
+  ['gpc-12-12','d','Review target: 8–12 reviews. Milestone: 80–110+ cumulative.','Year-end count.','todo','W1-4','1h'],
+  ['gpc-12-13','e','12-MONTH CAMPAIGN PERFORMANCE REPORT','Annual: all keyword positions, organic sessions trend, DR achieved, RD count, Map Pack position, GBP call volume, review total, leads attributed.','todo','W3-4','8h'],
+  ['gpc-12-14','e','Year 2 strategy presentation for client','ROI summary + Year 2 plan. Secure renewal.','todo','W4','5h'],
+]},
+];
+
+// ─── ENGINE ────────────────────────────────────────────────────────────
+function load(){try{return JSON.parse(localStorage.getItem('sc3')||'{}')}catch{return{}}}
+function save(s){localStorage.setItem('sc3',JSON.stringify(s));localStorage.setItem('sc3-ts',new Date().toLocaleString())}
+function getS(id,def){const s=load();return s[id]!==undefined?s[id]:def}
+function setS(id,v){const s=load();s[id]=v;save(s)}
+
+function btn(id,st){const s=st||'todo';return`<button class="sbtn ${SC[s]}" onclick="cycle('${id}',this)"><span class="dot"></span>${SLB[s]}</button>`}
+
+function render(ckey,data){
+  const cont=document.getElementById('months-'+ckey);
+  cont.innerHTML='';
+  data.forEach(m=>{
+    const tasks=m.tasks.map(t=>({id:t[0],tr:t[1],name:t[2],desc:t[3],st:getS(t[0],t[4]),wk:t[5]||'',hr:t[6]||''}));
+    const done=tasks.filter(t=>t.st==='done').length;
+    const pct=Math.round(done/tasks.length*100);
+    const open=m.num===1;
+    const d=document.createElement('div');
+    d.className='mblock';d.id=`mb-${ckey}-${m.num}`;
+    d.innerHTML=`
+<div class="mhdr" onclick="tog('${ckey}',${m.num})">
+  <div class="mleft">
+    <div class="mbadge">M${m.num}</div>
+    <div><div class="mtitle">${m.name}</div><div class="mtheme">${m.theme}</div></div>
+  </div>
+  <div class="mright">
+    <div class="mstat"><strong>${done}/${tasks.length}</strong> done</div>
+    <div class="mbar"><div class="mbfill" id="mf-${ckey}-${m.num}" style="width:${pct}%"></div></div>
+    <div class="chev ${open?'open':''}" id="cv-${ckey}-${m.num}">▼</div>
+  </div>
+</div>
+<div class="mbody ${open?'open':''}" id="bd-${ckey}-${m.num}">
+<table class="t">
+<thead><tr><th style="width:30px">Trk</th><th>Task</th><th>Status</th></tr></thead>
+<tbody>
+${tasks.map(t=>`<tr>
+  <td><span class="tk ${TC[t.tr]}">${TK[t.tr]}</span></td>
+  <td><div class="tn">${t.name}</div><div class="td2">${t.desc}</div><div class="task-meta">${t.wk?`<span class="wk">${t.wk}</span>`:''} ${t.hr?`<span class="hr">${t.hr}</span>`:''}</div></td>
+  <td style="text-align:center">${btn(t.id,t.st)}</td>
+</tr>`).join('')}
+</tbody></table></div>`;
+    cont.appendChild(d);
+  });
+  updateStats(ckey,data);
+}
+
+function tog(ckey,num){
+  document.getElementById(`bd-${ckey}-${num}`).classList.toggle('open');
+  document.getElementById(`cv-${ckey}-${num}`).classList.toggle('open');
+}
+
+function cycle(id,el){
+  const cur=getS(id,'todo');
+  const nxt=SL[(SL.indexOf(cur)+1)%SL.length];
+  setS(id,nxt);
+  el.className=`sbtn ${SC[nxt]}`;
+  el.innerHTML=`<span class="dot"></span>${SLB[nxt]}`;
+  const ckey=id.startsWith('gpc')?'gpc':'bt';
+  const data=ckey==='bt'?BT:GPC;
+  const mnum=parseInt(id.split('-')[1]);
+  updateMonthBar(ckey,mnum,data);
+  updateStats(ckey,data);
+  document.getElementById('ts').textContent=localStorage.getItem('sc3-ts')||'—';
+}
+
+function updateMonthBar(ckey,num,data){
+  const m=data.find(x=>x.num===num);if(!m)return;
+  const done=m.tasks.filter(t=>getS(t[0],t[4])==='done').length;
+  const pct=Math.round(done/m.tasks.length*100);
+  const f=document.getElementById(`mf-${ckey}-${num}`);
+  const s=document.querySelector(`#mb-${ckey}-${num} .mstat`);
+  if(f)f.style.width=pct+'%';
+  if(s)s.innerHTML=`<strong>${done}/${m.tasks.length}</strong> done`;
+}
+
+function updateStats(ckey,data){
+  let tot=0,dn=0,do_=0,td=0,bl=0;
+  data.forEach(m=>m.tasks.forEach(t=>{
+    const s=getS(t[0],t[4]);tot++;
+    if(s==='done')dn++;else if(s==='doing')do_++;else if(s==='blocked')bl++;else td++;
+  }));
+  const pct=Math.round(dn/tot*100);
+  const p=ckey==='bt'?'bt':'gpc';
+  document.getElementById(p+'-pct').textContent=pct+'%';
+  document.getElementById(p+'-fill').style.width=pct+'%';
+  document.getElementById(p+'-dn').textContent=dn;
+  document.getElementById(p+'-do').textContent=do_;
+  document.getElementById(p+'-td').textContent=td;
+  document.getElementById(p+'-bl').textContent=bl;
+}
+
+function sw(key){
+  ['bt','gpc'].forEach(k=>{
+    document.getElementById('panel-'+k).classList.toggle('active',k===key);
+  });
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['bt','gpc'][i]===key));
+}
+
+// Init
+render('bt',BT);
+render('gpc',GPC);
+document.getElementById('ts').textContent=localStorage.getItem('sc3-ts')||'Never — click any task to begin';
+</script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barguts Tours — Site Setup &amp; Campaign Health Checks | SpikeCrest SEO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0d1117;color:#e2e8f0;min-height:100vh;padding:28px 20px}
+
+/* ── Header ── */
+.header{text-align:center;margin-bottom:28px}
+.header h1{font-size:24px;font-weight:700;color:#fff;letter-spacing:-.3px}
+.header .sub{font-size:13px;color:#64748b;margin-top:4px}
+.header .tagline{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:20px;background:#1e2433;border:1px solid #2d3748;font-size:12px;color:#94a3b8}
+
+/* ── Progress bars ── */
+.progress-wrap{max-width:860px;margin:0 auto 28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.prog-card{background:#1a1f2e;border:1px solid #1e2433;border-radius:10px;padding:14px 18px}
+.prog-card h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin-bottom:10px;display:flex;justify-content:space-between}
+.prog-card h3 span{font-size:13px;font-weight:700;color:#e2e8f0;text-transform:none;letter-spacing:0}
+.prog-bar-bg{background:#12161f;border-radius:6px;height:10px;overflow:hidden}
+.prog-bar-fill{height:100%;border-radius:6px;transition:width .4s ease}
+.prog-pre .prog-bar-fill{background:#fbbf24}
+.prog-post .prog-bar-fill{background:#3b82f6}
+.prog-sub{font-size:11px;color:#475569;margin-top:6px}
+
+/* ── Phase block ── */
+.phase{max-width:1100px;margin:0 auto 36px}
+.phase-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.phase-badge{padding:5px 16px;border-radius:6px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.phase-pre{background:#78350f;color:#fde68a}
+.phase-post{background:#1e3a5f;color:#93c5fd}
+.phase-count{font-size:12px;color:#64748b}
+
+/* ── Category group ── */
+.cat-group{margin-bottom:16px}
+.cat-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#475569;padding:6px 14px;background:#12161f;border-radius:6px 6px 0 0;border:1px solid #1e2433;border-bottom:none;display:flex;align-items:center;gap:8px}
+.cat-dot{width:8px;height:8px;border-radius:50%}
+
+/* ── Table ── */
+.check-table{width:100%;border-collapse:collapse;border:1px solid #1e2433;border-radius:0 0 8px 8px;overflow:hidden}
+.check-table thead th{background:#12161f;padding:7px 12px;font-size:11px;font-weight:600;color:#64748b;text-align:left;border-bottom:1px solid #1e2433;white-space:nowrap}
+.check-table thead th:last-child{text-align:center;width:70px}
+.check-table tbody tr{transition:background .12s}
+.check-table tbody tr:hover{background:rgba(255,255,255,.018)}
+.check-table tbody tr.done{opacity:.45}
+.check-table tbody tr.done .task-name{text-decoration:line-through;color:#475569}
+.check-table tbody td{padding:9px 12px;border-bottom:1px solid #12161f;font-size:12px;color:#94a3b8;vertical-align:middle}
+.check-table tbody td:last-child{text-align:center}
+.check-table tbody tr:last-child td{border-bottom:none}
+
+/* ── Priority badges ── */
+.pri{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;white-space:nowrap}
+.pri-h{background:#7f1d1d;color:#fca5a5}
+.pri-m{background:#78350f;color:#fcd34d}
+
+/* ── Task name ── */
+.task-name{color:#e2e8f0;font-weight:600;font-size:12px;display:block;margin-bottom:2px}
+.task-detail{color:#64748b;font-size:11px;line-height:1.45}
+
+/* ── Checkbox ── */
+.ck{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:2px solid #2d3748;border-radius:4px;cursor:pointer;background:#0d1117;position:relative;transition:all .15s;flex-shrink:0}
+.ck:checked{background:#22c55e;border-color:#22c55e}
+.ck:checked::after{content:'✓';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:11px;font-weight:700;line-height:1}
+.ck:hover{border-color:#4b5563}
+
+/* ── Category colour map ── */
+.c-technical{background:#1d4ed8}
+.c-architecture{background:#7c3aed}
+.c-onpage{background:#0891b2}
+.c-performance{background:#059669}
+.c-schema{background:#b45309}
+.c-tracking{background:#db2777}
+.c-testing{background:#dc2626}
+.c-indexing{background:#2563eb}
+.c-crawling{background:#0d9488}
+.c-ranking{background:#7c3aed}
+.c-optimization{background:#16a34a}
+.c-authority{background:#ca8a04}
+.c-ux{background:#e11d48}
+.c-localseo{background:#0369a1}
+
+/* ── Print / export note ── */
+.footer-note{text-align:center;font-size:11px;color:#374151;margin-top:28px}
+
+@media(max-width:640px){
+  .progress-wrap{grid-template-columns:1fr}
+  .check-table thead th.hide-sm{display:none}
+  .check-table tbody td.hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <h1>Site Setup &amp; Campaign Health Checks</h1>
+  <div class="sub">Barguts Tours — carhirenairobi.co.ke</div>
+  <div class="tagline">SpikeCrest SEO &nbsp;·&nbsp; Campaign Start: May 2026 &nbsp;·&nbsp; Pre-launch = fix &amp; implement after audit &nbsp;·&nbsp; Post-launch = periodic checks during active campaign</div>
+</div>
+
+<!-- Progress trackers -->
+<div class="progress-wrap">
+  <div class="prog-card prog-pre">
+    <h3>Site Setup &amp; Remediation <span id="pre-count">0 / 29</span></h3>
+    <div class="prog-bar-bg"><div class="prog-bar-fill" id="pre-bar" style="width:0%"></div></div>
+    <div class="prog-sub" id="pre-sub">0% complete — 29 tasks remaining</div>
+  </div>
+  <div class="prog-card prog-post">
+    <h3>Periodic Health Checks <span id="post-count">0 / 19</span></h3>
+    <div class="prog-bar-bg"><div class="prog-bar-fill" id="post-bar" style="width:0%"></div></div>
+    <div class="prog-sub" id="post-sub">0% complete — 19 tasks remaining</div>
+  </div>
+</div>
+
+<!-- ══════════ PRE-LAUNCH ══════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-badge phase-pre">Pre-Launch: Site Setup &amp; Remediation</span>
+    <span class="phase-count">29 tasks · Implement fixes from the initial audit · Complete before any active campaign track begins</span>
+  </div>
+
+  <!-- Technical -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-technical"></div>Technical</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">HTTPS Setup</span><span class="task-detail">Ensure SSL is installed and no mixed content issues</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Canonical Version</span><span class="task-detail">Force single version — https, non-www or www — via 301 redirect</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Robots.txt</span><span class="task-detail">Ensure no Disallow / and block only private sections (e.g. /wp-admin/)</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">XML Sitemap</span><span class="task-detail">Include only indexable URLs; submit sitemap URL to Google Search Console</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Indexability</span><span class="task-detail">Remove noindex / nofollow tags from all key pages (service pages, fleet, homepage)</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Status Codes</span><span class="task-detail">Confirm all key pages return 200 status; fix any 404s and chains</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Canonical Tags</span><span class="task-detail">Self-referencing canonicals on every page; no conflicting canonical pairs</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">URL Structure</span><span class="task-detail">Clean, readable, keyword-focused URLs — no parameters or session IDs in public URLs</span></td><td class="hide-sm"><span class="pri pri-m">Medium</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Architecture -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-architecture"></div>Architecture</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">Site Hierarchy</span><span class="task-detail">Logical structure: Home → Services / Fleet → Individual page. No flat architecture.</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Click Depth</span><span class="task-detail">All important pages reachable within 3 clicks from the homepage</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Internal Linking</span><span class="task-detail">Contextual links with keyword-relevant anchor text across service, fleet, and blog pages</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Orphan Pages</span><span class="task-detail">Every published page is linked to internally; confirm via Screaming Frog inlinks report</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Breadcrumbs</span><span class="task-detail">Add breadcrumb navigation to all non-homepage pages with BreadcrumbList JSON-LD</span></td><td class="hide-sm"><span class="pri pri-m">Medium</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- On-Page -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-onpage"></div>On-Page</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">Keyword Mapping</span><span class="task-detail">One primary keyword assigned per page; no two pages targeting the same intent</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Title Tags</span><span class="task-detail">Include primary keyword, 50–60 characters, compelling for CTR — unique per page</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Meta Descriptions</span><span class="task-detail">CTR-focused descriptions 140–160 characters; include primary keyword and CTA</span></td><td class="hide-sm"><span class="pri pri-m">Medium</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">H1 Tags</span><span class="task-detail">One H1 per page, aligned with search intent; no duplicate H1s across the site</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Content Depth</span><span class="task-detail">Money pages cover the topic comprehensively: FAQs, comparisons, rates, trust signals</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Semantic SEO</span><span class="task-detail">Include related entities and terms per page: vehicle names, Nairobi locations, KWS, NTSA</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Performance -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-performance"></div>Performance</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">Page Speed</span><span class="task-detail">Optimise for LCP &lt; 2.5s; test via PageSpeed Insights on mobile and desktop</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Mobile Optimisation</span><span class="task-detail">Responsive design; no horizontal scroll; tap targets ≥ 48px; test on real device</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Image Optimisation</span><span class="task-detail">Compress images, implement lazy loading, convert to WebP format</span></td><td class="hide-sm"><span class="pri pri-m">Medium</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Code Optimisation</span><span class="task-detail">Minify CSS/JS; defer non-critical scripts; eliminate render-blocking resources</span></td><td class="hide-sm"><span class="pri pri-m">Medium</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Schema -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-schema"></div>Schema</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">Structured Data</span><span class="task-detail">Add LocalBusiness, BreadcrumbList, FAQPage, and Service schema; validate in Rich Results Test</span></td><td class="hide-sm"><span class="pri pri-m">Medium</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Tracking -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-tracking"></div>Tracking</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">Analytics Setup</span><span class="task-detail">Install GA4; verify data stream is receiving sessions; connect to GSC</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Conversion Tracking</span><span class="task-detail">Track WhatsApp click-to-chat, phone tap, contact form submissions as GA4 events</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Testing -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-testing"></div>Testing</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">Verification Crawl</span><span class="task-detail">Re-crawl with Screaming Frog after all audit fixes are applied — confirm zero critical errors remain before go-live</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Fix Remaining Errors</span><span class="task-detail">Resolve any residual broken links (404s), redirect chains, or canonicalisation conflicts found in the verification crawl</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Manual QA Sign-off</span><span class="task-detail">Test all forms, navigation, WhatsApp click-to-chat, and mobile UX manually — sign off before campaign launches</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="pre" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════ POST-LAUNCH ══════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-badge phase-post">Post-Launch: Periodic Health Checks</span>
+    <span class="phase-count">19 checks · Run monthly throughout the active campaign to confirm everything is working</span>
+  </div>
+
+  <!-- Indexing -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-indexing"></div>Indexing</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">Index Check</span><span class="task-detail">Use site:carhirenairobi.co.ke to confirm key pages are appearing in Google</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">GSC Coverage Report</span><span class="task-detail">Check GSC → Pages → Not Indexed for errors and excluded pages; investigate each</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Sitemap Submission</span><span class="task-detail">Submit sitemap URL in GSC → Sitemaps; confirm status shows Success</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Request Indexing</span><span class="task-detail">Submit all 15 money pages manually via GSC URL Inspection → Request Indexing</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Crawling -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-crawling"></div>Crawling</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">Crawl Monitoring</span><span class="task-detail">Check GSC → Settings → Crawl Stats weekly for crawl frequency and errors</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Crawl Waste</span><span class="task-detail">Identify irrelevant URLs being crawled (tag pages, pagination, admin paths); block via robots.txt</span></td><td class="hide-sm"><span class="pri pri-m">Medium</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Crawl Optimisation</span><span class="task-detail">Improve internal linking from high-crawl-frequency pages to priority pages that lack crawl budget</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Ranking -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-ranking"></div>Ranking</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">Keyword Tracking</span><span class="task-detail">Set up rank tracking for all 15 money page target keywords; record baseline positions</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Performance Metrics</span><span class="task-detail">Monitor GSC → Search Results: impressions, clicks, CTR, average position — weekly review</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Technical -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-technical"></div>Technical</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">Error Monitoring</span><span class="task-detail">Fix new 404s and redirect chains within 48 hours of detection via GSC and Screaming Frog</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Core Web Vitals</span><span class="task-detail">Monitor LCP, CLS, and INP monthly in GSC → Core Web Vitals and PageSpeed Insights</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Optimization -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-optimization"></div>Optimisation</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">Internal Linking</span><span class="task-detail">Add contextual links from established high-authority pages to newly published blog and fleet pages</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">Content Improvement</span><span class="task-detail">Expand pages with high impressions but low CTR: add FAQs, comparison tables, schema</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">CTR Optimisation</span><span class="task-detail">Rewrite title tags and meta descriptions for pages with position 5–20 and CTR below 2%</span></td><td class="hide-sm"><span class="pri pri-m">Medium</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Authority -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-authority"></div>Authority</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">Backlink Building</span><span class="task-detail">Begin Track C link building: citations, niche directories, guest posts, digital PR outreach</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- UX -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-ux"></div>UX</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">Conversion Tracking</span><span class="task-detail">Validate GA4 events firing on WhatsApp button, phone tap, and any contact forms</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+        <tr><td><span class="task-name">User Behaviour</span><span class="task-detail">Analyse GA4 engagement rate, bounce rate, and average session duration by landing page</span></td><td class="hide-sm"><span class="pri pri-h">High</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Local SEO -->
+  <div class="cat-group">
+    <div class="cat-label"><div class="cat-dot c-localseo"></div>Local SEO</div>
+    <table class="check-table">
+      <thead><tr><th style="width:200px">Task</th><th>Details</th><th class="hide-sm" style="width:90px">Priority</th><th>Done</th></tr></thead>
+      <tbody>
+        <tr><td><span class="task-name">GBP Optimisation</span><span class="task-detail">Complete GBP profile: photos, services, description, Q&amp;A. Begin review generation workflow.</span></td><td class="hide-sm"><span class="pri pri-m">Medium</span></td><td><input type="checkbox" class="ck" data-phase="post" onchange="update(this)"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="footer-note">SpikeCrest SEO &nbsp;·&nbsp; Barguts Tours &nbsp;·&nbsp; carhirenairobi.co.ke &nbsp;·&nbsp; Progress saves automatically in your browser</div>
+
+<script>
+const PRE_TOTAL  = 29;
+const POST_TOTAL = 19;
+const STORE_KEY  = 'barguts_checklist_v1';
+
+function saveState(){
+  const state={};
+  document.querySelectorAll('.ck').forEach((c,i)=>{ state[i]=c.checked; });
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return;
+    const state = JSON.parse(raw);
+    document.querySelectorAll('.ck').forEach((c,i)=>{
+      if(state[i]){ c.checked=true; updateRow(c); }
+    });
+    refreshProgress();
+  }catch(e){}
+}
+
+function updateRow(ck){
+  const tr = ck.closest('tr');
+  if(tr) tr.classList.toggle('done', ck.checked);
+}
+
+function update(ck){
+  updateRow(ck);
+  refreshProgress();
+  saveState();
+}
+
+function refreshProgress(){
+  const preBoxes  = [...document.querySelectorAll('.ck[data-phase="pre"]')];
+  const postBoxes = [...document.querySelectorAll('.ck[data-phase="post"]')];
+  const preDone   = preBoxes.filter(c=>c.checked).length;
+  const postDone  = postBoxes.filter(c=>c.checked).length;
+
+  const prePct  = Math.round(preDone  / PRE_TOTAL  * 100);
+  const postPct = Math.round(postDone / POST_TOTAL * 100);
+
+  document.getElementById('pre-bar').style.width  = prePct  + '%';
+  document.getElementById('post-bar').style.width = postPct + '%';
+  document.getElementById('pre-count').textContent  = preDone  + ' / ' + PRE_TOTAL;
+  document.getElementById('post-count').textContent = postDone + ' / ' + POST_TOTAL;
+  document.getElementById('pre-sub').textContent  = prePct  + '% complete — ' + (PRE_TOTAL  - preDone)  + ' tasks remaining';
+  document.getElementById('post-sub').textContent = postPct + '% complete — ' + (POST_TOTAL - postDone) + ' tasks remaining';
+}
+
+loadState();
+refreshProgress();
+</script>
+</body>
+</html>
